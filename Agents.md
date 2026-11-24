@@ -49,3 +49,12 @@
   - `Agent-Admin`（运营后台）：`src/app/admin/`、`src/components/admin/`、`src/app/api/admin/`
 - **TDD 强制要求**：`src/lib/ranking/`、`src/lib/normalize.ts`、`src/lib/tracking/`、`src/lib/audit/rules.ts` 必须先写 Vitest 单元测试再写实现，覆盖率 ≥ 90%。
 - **PR 自检清单**：每次提交必须附带对应 User Story（US-01 ~ US-27）的逐条 AC 核对结果，并确保 `pnpm typecheck && pnpm lint && pnpm test && pnpm check:compliance` 全绿。
+
+## 5. 本地开发环境与操作边界（用户强制要求）
+
+用户要求：**不污染 Windows 环境、不污染网络环境、不在用户批准前全局安装任何软件和服务。**
+
+1. **Windows 环境保护**：不得擅自修改注册表、系统环境变量/PATH、hosts、防火墙、启动项、计划任务或驱动程序；不得创建 Windows 服务。项目依赖只能声明在项目清单并安装到项目本地，优先复用已有工具。
+2. **网络环境保护**：不得擅自改变本机网络配置、公网监听、端口转发、VPN/代理/DNS、内网穿透或部署到外部环境；依赖下载仅限项目所需官方来源，不得向第三方上传项目代码、配置或凭证。
+3. **全局安装限制**：未经用户明确批准，禁止使用 `npm/pnpm/yarn -g`、Winget/Chocolatey/Scoop、系统包管理器或安装程序安装软件，也禁止安装或启动系统服务、后台服务及新的容器服务。
+4. **批准机制**：涉及上述边界的操作必须先说明范围与影响，并获得用户明确批准；一次批准仅限该次操作，不构成长期授权。

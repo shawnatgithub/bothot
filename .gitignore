@@ -40,3 +40,5 @@ Thumbs.db
 
 # Prisma
 prisma/*.db
+src/generated/
+.data/

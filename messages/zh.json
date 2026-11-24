@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "BotHot — Grok Bot 排行榜与审计站",
+    "description": "Grok Bot 的独立第三方排行榜与安全审计站。BotHot 只检查 Bot 公开页面展示的配置；审计结果是风险提示，不构成任何安全保证。"
+  },
+  "nav": {
+    "allTime": "总榜",
+    "new": "新上榜",
+    "trending": "本周飙升",
+    "searchPlaceholder": "搜索 Bot、作者或连接器",
+    "login": "登录",
+    "language": "语言"
+  },
+  "badges": {
+    "green": "🟢 BotHot 审计 · 低风险",
+    "yellow": "🟡 BotHot 审计 · 中风险",
+    "gray": "⚪ BotHot 审计 · 信息不足",
+    "red": "🔴 BotHot 审计 · 高风险"
+  },
+  "home": {
+    "title": "总榜",
+    "empty": "还没有 Bot 上榜。"
+  },
+  "footer": {
+    "disclaimer": "BotHot 是独立的第三方网站，与 SpaceXSI、xAI 及 X 均无关联，也未获得其认可或授权。Grok 及相关名称和商标归其各自权利人所有。BotHot 审计只检查 Bot 公开页面展示的配置，无法检查自定义代码、MCP 服务和私有 skills；审计结果不代表 Bot 的实际运行行为，也不构成任何安全保证。安装前请在官方页面核对授权范围。",
+    "methodology": "审计方法论",
+    "privacy": "隐私政策",
+    "terms": "用户协议",
+    "disclaimerPage": "免责声明",
+    "contact": "联系我们"
+  }
+}

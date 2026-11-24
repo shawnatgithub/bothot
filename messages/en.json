@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "BotHot — Grok Bot Leaderboard & Audit",
+    "description": "Independent third-party leaderboard and audit station for Grok Bots. BotHot audits only review a Bot's public configuration; audit results are not a safety guarantee."
+  },
+  "nav": {
+    "allTime": "All Bots",
+    "new": "New",
+    "trending": "Trending",
+    "searchPlaceholder": "Search bots, authors, connectors",
+    "login": "Sign in",
+    "language": "Language"
+  },
+  "badges": {
+    "green": "🟢 BotHot Audit · Low Risk",
+    "yellow": "🟡 BotHot Audit · Medium Risk",
+    "gray": "⚪ BotHot Audit · Insufficient Info",
+    "red": "🔴 BotHot Audit · High Risk"
+  },
+  "home": {
+    "title": "All Bots",
+    "empty": "No bots on the board yet."
+  },
+  "footer": {
+    "disclaimer": "BotHot is an independent third-party website and is not affiliated with, endorsed by, or authorized by SpaceXSI, xAI, or X. Grok and related names and marks belong to their respective owners. BotHot audits only review the configuration shown on a Bot's public page and cannot inspect custom code, MCP servers, or private skills. Audit results do not represent a Bot's actual runtime behavior and are not a safety guarantee. Please review the permissions on the official page before installing.",
+    "methodology": "Audit Methodology",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "disclaimerPage": "Disclaimer",
+    "contact": "Contact"
+  }
+}
