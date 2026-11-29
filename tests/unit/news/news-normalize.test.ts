@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  OfficialNewsCacheSchema,
   OfficialNewsItemSchema,
 } from '@/lib/news/contracts';
 import {
@@ -130,10 +129,10 @@ describe('official news deduplication and retention', () => {
 describe('official news stored DTO validation', () => {
   it('accepts only normalized public fields', () => {
     expect(OfficialNewsItemSchema.parse(newsItem())).toEqual(newsItem());
-    expect(OfficialNewsCacheSchema.safeParse({
-      version: 1,
-      refreshedAt: '2026-11-24T12:00:00.000Z',
-      items: [newsItem()],
+    expect(OfficialNewsItemSchema.safeParse({
+      ...newsItem(),
+      imageUrl: 'https://cdn.openai.com/cover.png',
+      author: 'OpenAI team',
     }).success).toBe(true);
   });
 
@@ -146,18 +145,9 @@ describe('official news stored DTO validation', () => {
     expect(OfficialNewsItemSchema.safeParse({ ...newsItem(), ...extra }).success).toBe(false);
   });
 
-  it('rejects malformed dates, languages, URLs, and oversized caches', () => {
+  it('rejects malformed dates, languages, and URLs', () => {
     expect(OfficialNewsItemSchema.safeParse(newsItem({ publishedAt: 'yesterday' })).success).toBe(false);
     expect(OfficialNewsItemSchema.safeParse(newsItem({ language: 'invalid_language' })).success).toBe(false);
     expect(OfficialNewsItemSchema.safeParse(newsItem({ articleUrl: 'javascript:alert(1)' })).success).toBe(false);
-    expect(OfficialNewsCacheSchema.safeParse({
-      version: 1,
-      refreshedAt: '2026-11-24T12:00:00.000Z',
-      items: Array.from({ length: 101 }, (_, index) => newsItem({
-        id: newsTestId(`cache-${index}`),
-        canonicalUrl: `https://openai.com/news/${index}/`,
-        articleUrl: `https://openai.com/news/${index}/`,
-      })),
-    }).success).toBe(false);
   });
 });

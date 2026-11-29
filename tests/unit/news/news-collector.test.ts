@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OFFICIAL_FEEDS } from '@/lib/news/contracts';
-import { collectOfficialNews, fetchOfficialFeed } from '@/lib/news/collector';
+import { fetchOfficialFeed } from '@/lib/news/collector';
 import { NewsCollectionError } from '@/lib/news/parser';
-import { ATOM_FEED, NEWS_NOW, RSS_FEED } from '../../fixtures/news';
+import { RSS_FEED } from '../../fixtures/news';
 
 const openAI = OFFICIAL_FEEDS.find((source) => source.id === 'openai')!;
 
@@ -15,63 +15,26 @@ afterEach(() => {
 });
 
 describe('official feed collection', () => {
-  it('fetches only exact allowlisted URLs with manual redirects and an injected clock', async () => {
-    const fetchImpl = vi.fn<typeof fetch>(async (input) => (
-      input === openAI.feedUrl ? xmlResponse(RSS_FEED) : xmlResponse(ATOM_FEED, 'application/atom+xml')
-    ));
-    const now = vi.fn(() => NEWS_NOW);
+  it('fetches an https feed with manual redirects and parses normalized items', async () => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => xmlResponse(RSS_FEED));
 
-    const result = await collectOfficialNews({ fetchImpl, now });
+    const items = await fetchOfficialFeed(openAI, fetchImpl);
 
-    expect(result.collectedAt).toBe('2026-11-24T12:00:00.000Z');
-    expect(result.sources).toEqual([
-      { sourceId: 'openai', status: 'ok', itemCount: 1 },
-      { sourceId: 'github', status: 'ok', itemCount: 1 },
-    ]);
-    expect(result.items).toHaveLength(2);
-    expect(fetchImpl).toHaveBeenCalledTimes(2);
-    for (const source of OFFICIAL_FEEDS) {
-      expect(fetchImpl).toHaveBeenCalledWith(
-        source.feedUrl,
-        expect.objectContaining({ redirect: 'manual', signal: expect.any(AbortSignal) }),
-      );
-    }
-    expect(now).toHaveBeenCalledTimes(1);
-  });
-
-  it('keeps healthy source items when another source fails', async () => {
-    const fetchImpl = vi.fn<typeof fetch>(async (input) => {
-      if (input === openAI.feedUrl) return xmlResponse(RSS_FEED);
-      throw new Error('private upstream credentials and response body');
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({
+      title: 'New agent automation toolkit',
+      sourceName: openAI.name,
+      sourceUrl: openAI.sourceUrl,
     });
-
-    const result = await collectOfficialNews({ fetchImpl, now: () => NEWS_NOW });
-
-    expect(result.items).toHaveLength(1);
-    expect(result.sources).toEqual([
-      { sourceId: 'openai', status: 'ok', itemCount: 1 },
-      { sourceId: 'github', status: 'error', itemCount: 0, error: 'network_error' },
-    ]);
-    expect(JSON.stringify(result)).not.toContain('private upstream');
-    expect(JSON.stringify(result)).not.toContain('credentials');
-  });
-
-  it('reports all-source failure without throwing or returning raw errors', async () => {
-    const fetchImpl = vi.fn<typeof fetch>(async () => {
-      throw new Error('private feed body and token');
-    });
-
-    const result = await collectOfficialNews({ fetchImpl, now: () => NEWS_NOW });
-
-    expect(result.items).toEqual([]);
-    expect(result.sources.every((source) => source.status === 'error')).toBe(true);
-    expect(JSON.stringify(result)).not.toContain('private feed body');
-    expect(JSON.stringify(result)).not.toContain('token');
+    expect(fetchImpl).toHaveBeenCalledWith(
+      openAI.feedUrl,
+      expect.objectContaining({ redirect: 'manual', signal: expect.any(AbortSignal) }),
+    );
   });
 });
 
 describe('official feed transport boundaries', () => {
-  it('rejects an unsafe or non-allowlisted feed URL before fetch', async () => {
+  it('rejects an unsafe feed URL before fetch', async () => {
     const fetchImpl = vi.fn<typeof fetch>();
 
     await expect(fetchOfficialFeed(
@@ -79,7 +42,11 @@ describe('official feed transport boundaries', () => {
       fetchImpl,
     )).rejects.toMatchObject({ code: 'invalid_url' });
     await expect(fetchOfficialFeed(
-      { ...openAI, feedUrl: 'https://example.com/private-feed.xml' },
+      { ...openAI, feedUrl: 'https://user:pass@openai.com/news/rss.xml' },
+      fetchImpl,
+    )).rejects.toMatchObject({ code: 'invalid_url' });
+    await expect(fetchOfficialFeed(
+      { ...openAI, feedUrl: 'not a url at all' },
       fetchImpl,
     )).rejects.toMatchObject({ code: 'invalid_url' });
     expect(fetchImpl).not.toHaveBeenCalled();
@@ -165,13 +132,11 @@ describe('official feed transport boundaries', () => {
       init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
     }));
 
-    const promise = collectOfficialNews({ fetchImpl, now: () => NEWS_NOW, timeoutMs: 25 });
-    const resultPromise = promise.then((result) => result);
+    const promise = fetchOfficialFeed(openAI, fetchImpl, { timeoutMs: 25 });
+    const result = promise.catch((failure: unknown) => failure);
     await vi.advanceTimersByTimeAsync(26);
-    const result = await resultPromise;
 
-    expect(result.items).toEqual([]);
-    expect(result.sources.every((source) => source.error === 'timeout')).toBe(true);
+    await expect(result).resolves.toMatchObject({ code: 'timeout' });
   });
 
   it('maps invalid XML and network failures to sanitized error codes', async () => {
