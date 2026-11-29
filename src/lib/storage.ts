@@ -33,10 +33,14 @@ class InMemoryRawStorage implements RawObjectStorage {
   }
 }
 
+const memoryStorage = new InMemoryRawStorage();
+
 export function getRawStorage(): RawObjectStorage {
-  // Provider adapters (r2.ts / supabase.ts) are wired here in a later task
-  // once the storage backend decision (§17.3 #8) is made.
-  return new InMemoryRawStorage();
+  const driver = process.env.STORAGE_DRIVER?.trim().toLowerCase() || 'memory';
+  if (driver !== 'memory' || process.env.NODE_ENV === 'production') {
+    throw new Error('Private raw storage is not configured for this environment');
+  }
+  return memoryStorage;
 }
 
 export function rawStorageKey(botId: string, versionId: string): string {

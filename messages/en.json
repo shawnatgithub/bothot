@@ -3,13 +3,46 @@
     "title": "BotHot — Grok Bot Leaderboard & Audit",
     "description": "Independent third-party leaderboard and audit station for Grok Bots. BotHot audits only review a Bot's public configuration; audit results are not a safety guarantee."
   },
+  "boards": {
+    "allTimeTitle": "Grok Bot Leaderboard",
+    "allTimeDescription": "Explore Grok Bots ranked by public citations and public-configuration audit results. Community votes are shown for interest only and do not affect ranking. High-risk Bots are not ranked.",
+    "newTitle": "New Grok Bots",
+    "newDescription": "Discover Grok Bots newly listed on BotHot and review their current public-configuration audit results.",
+    "trendingTitle": "Trending Grok Bots",
+    "trendingDescription": "See which Grok Bots gained public citations over the last 7 days, with an insufficient-info state when data is missing."
+  },
+  "og": {
+    "defaultTitle": "BotHot — Independent Grok Bot Rankings",
+    "defaultDescription": "Compare public citations, requested permissions, and BotHot audit risk levels.",
+    "defaultAlt": "BotHot leaderboard and audit preview",
+    "detailAlt": "BotHot audit preview",
+    "ranked": "All-time rank: #{rank}",
+    "unranked": "No all-time rank",
+    "citations": "GitHub {github} · X {x}",
+    "independent": "Public configuration review · Independent third-party site"
+  },
   "nav": {
+    "brand": "BotHot home",
+    "primary": "Primary navigation",
+    "home": "Home",
+    "leaderboard": "Leaderboard",
+    "myBots": "My Bots",
+    "botSquare": "Bot Square",
+    "profile": "Profile",
+    "discover": "Discover",
     "allTime": "All Bots",
     "new": "New",
     "trending": "Trending",
+    "searchLabel": "Search bots",
     "searchPlaceholder": "Search bots, authors, connectors",
+    "searchSubmit": "Search",
     "login": "Sign in",
-    "language": "Language"
+    "account": "Account",
+    "language": "Language",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "menuTitle": "Navigation menu",
+    "skipToContent": "Skip to main content"
   },
   "badges": {
     "green": "🟢 BotHot Audit · Low Risk",
@@ -18,15 +51,866 @@
     "red": "🔴 BotHot Audit · High Risk"
   },
   "home": {
-    "title": "All Bots",
-    "empty": "No bots on the board yet."
+    "metaTitle": "BotHot — Independent Grok Bot Rankings & Audits",
+    "metaDescription": "Discover Grok Bots through independent rankings, public citations, and BotHot reviews of publicly available configuration. Audit results are not a safety guarantee.",
+    "eyebrow": "Independent third-party site",
+    "headline": "Independent Grok Bot rankings and audits",
+    "lede": "Discover Grok Bots through public citations, transparent rankings, and BotHot reviews of the configuration each Bot makes public.",
+    "primaryCta": "View the leaderboard",
+    "secondaryCta": "Browse Bot Square",
+    "independentNote": "BotHot is independent from xAI. Audit results are risk signals, not a safety guarantee.",
+    "snapshotTitle": "Audit snapshot",
+    "listedLabel": "Bots listed",
+    "snapshotDateLabel": "Snapshot date",
+    "revisionLabel": "Revision",
+    "riskResultsTitle": "Audit results",
+    "snapshotIndex": "01 / SNAPSHOT",
+    "boardsIndex": "02 / BOARDS",
+    "categoriesIndex": "05 / CATEGORIES",
+    "newsIndex": "06 / NEWS",
+    "snapshotUnavailable": "The latest snapshot could not be loaded. Counts stay hidden until real data is available.",
+    "boardsTitle": "Choose your board",
+    "boardsDescription": "Three views of the same public evidence, each with its own purpose.",
+    "allTimeTitle": "All-time",
+    "allTimeDescription": "See the citation-weighted all-time order.",
+    "newTitle": "New",
+    "newDescription": "Find Bots newly listed on BotHot.",
+    "trendingTitle": "Trending",
+    "trendingDescription": "Follow citation growth over the last seven days.",
+    "topTitle": "Top Bots",
+    "topDescription": "The opening entries from the all-time snapshot, in its returned order.",
+    "topEmpty": "No ranked Bots are in the current snapshot.",
+    "topUnavailable": "Top Bots could not be loaded from the current snapshot.",
+    "topViewAll": "View the full leaderboard",
+    "latestTitle": "Latest Bots",
+    "latestDescription": "Newly listed Bots in the new board's returned order.",
+    "latestEmpty": "No newly listed Bots are in the current snapshot.",
+    "latestUnavailable": "Latest Bots could not be loaded from the new board.",
+    "latestViewAll": "View new Bots",
+    "rankLabel": "Rank",
+    "machineTranslated": "Machine translation",
+    "viewBot": "View {name}",
+    "viewBotShort": "View",
+    "categoriesTitle": "Explore by category",
+    "categoriesDescription": "Active Bot counts come from the public category index.",
+    "categoriesEmpty": "No categories are available yet.",
+    "categoriesUnavailable": "Category entries could not be loaded. Counts stay hidden until real data is available.",
+    "categoryCount": "Active Bots: {count}",
+    "newsTitle": "Official-source news",
+    "newsDescription": "Selected Bots, Agents, and automation reports from official RSS feeds and blogs. Summaries stay in the source language.",
+    "newsEmpty": "No relevant official-source news is available yet.",
+    "newsUnavailable": "Official-source news is temporarily unavailable. Bot rankings and categories remain available.",
+    "newsStale": "Live collection is delayed. Showing cached stories refreshed {date}.",
+    "newsSourceSummary": "English source summary · not a Chinese translation",
+    "newsReadArticle": "Read article"
+  },
+  "workbench": {
+    "eyebrow": "Audit snapshot · {date} · revision {revision}",
+    "lede": "{listed} Grok Bots listed on this snapshot. {red} are flagged high-risk and are not ranked. Audit results describe the reviewed public configuration only.",
+    "distributionLabel": "Distribution of audit results across the board",
+    "breadcrumbHub": "Grok Bots",
+    "browseByCategory": "Browse by category",
+    "auditLens": "Audit result",
+    "countSuffix": "bots",
+    "countUnavailable": "Bot count unavailable",
+    "connectorEmptyReason": "No listed Bot declares this connector in the current snapshot.",
+    "connectorsEmptyNote": "No listed Bot declares a connector in this snapshot, so these filters are disabled instead of returning an empty list.",
+    "activeCategoryNote": "Category filter active: {name} ({count} bots).",
+    "level": {
+      "green": "Low risk",
+      "yellow": "Medium risk",
+      "gray": "Insufficient info",
+      "red": "High risk"
+    },
+    "stat": {
+      "listed": "Bots listed",
+      "highRisk": "High-risk flags",
+      "medium": "Medium risk",
+      "snapshot": "Snapshot"
+    },
+    "lens": {
+      "all": "All results",
+      "green": "🟢 Low risk only",
+      "not_gray": "Hide insufficient info",
+      "yellow": "🟡 Medium risk",
+      "gray": "⚪ Insufficient info",
+      "red": "🔴 High risk"
+    }
+  },
+  "board": {
+    "allTimeTitle": "All Bots",
+    "newTitle": "New",
+    "trendingTitle": "Trending",
+    "searchLabel": "Search bots",
+    "searchPlaceholder": "Search bots, authors, connectors",
+    "filters": "Filters",
+    "filtersUnavailable": "Filter options could not be loaded. Search and other filters are still available.",
+    "connectors": "Connectors",
+    "categories": "Category",
+    "allCategories": "All categories",
+    "onlyLowRisk": "Low risk only",
+    "hideInsufficient": "Hide insufficient info",
+    "routine": "Routine",
+    "routineAny": "Any",
+    "routineYes": "Has a routine",
+    "routineNo": "No routine",
+    "clearFilters": "Clear filters",
+    "results": "{total} bots",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page}",
+    "pagination": "Leaderboard pages",
+    "tabs": "Leaderboard boards",
+    "notesTitle": "Board notes",
+    "notesDescription": "Read the order, movement, and audit signals without leaving the board.",
+    "notesMethodology": "How ranking and audit results work",
+    "notesTrendTitle": "Seven-day movement",
+    "notesTrendDescription": "Rank changes compare this snapshot with the same board seven days earlier. Trending uses the separate public-citation measure shown on each row.",
+    "notesRiskTitle": "High-risk rows stay unranked",
+    "notesRiskDescription": "High-risk Bots are listed separately below the ranked rows and never affect another Bot’s position.",
+    "rankColumn": "Rank",
+    "botColumn": "Bot",
+    "auditColumn": "Audit result",
+    "citationsColumn": "Citations",
+    "tieWithPrevious": "Tied with the previous rank",
+    "by": "by",
+    "viewReport": "View audit report",
+    "redGroup": "High-risk bots ({total})",
+    "redExplanation": "These bots are not ranked and do not affect leaderboard positions.",
+    "redRemaining": "{count} remaining",
+    "showMoreRed": "Show {count} more",
+    "rank": "Rank {rank}",
+    "notRanked": "Not ranked",
+    "new": "NEW",
+    "rankUp": "Up {count} in 7 days",
+    "rankDown": "Down {count} in 7 days",
+    "rankSame": "No change in 7 days",
+    "score": "Score",
+    "votes": "Votes",
+    "githubCitations": "GitHub citations",
+    "xCitations": "X citations",
+    "weeklyGrowth": "Weekly growth",
+    "voted": "Voted",
+    "bookmarked": "Bookmarked",
+    "vote": "Vote",
+    "removeVote": "Remove vote",
+    "bookmark": "Bookmark",
+    "removeBookmark": "Remove bookmark",
+    "interactionError": "Vote or bookmark could not be updated. Please try again.",
+    "personalizationError": "Your vote and bookmark state could not be loaded. Retry before updating.",
+    "machineTranslated": "Machine translation",
+    "ruleLabel": "Rule {ruleId}",
+    "install": "Install on x.ai",
+    "loading": "Loading leaderboard…",
+    "emptyBoard": "No bots on the board yet.",
+    "emptyFiltered": "No bots match these filters.",
+    "retry": "Retry",
+    "stale": "Data may be out of date.",
+    "trendingClosed": "Trending is not open yet.",
+    "snapshot": "Snapshot {date} · revision {revision}",
+    "updated": "Updated {time} UTC",
+    "errors": {
+      "invalid_request": "The request is invalid. Please reset the filters.",
+      "unauthenticated": "Authentication is required for personal state.",
+      "forbidden": "This request is not allowed.",
+      "not_found": "The requested board was not found.",
+      "conflict": "The board changed. Please retry.",
+      "not_appealable": "This action is not available.",
+      "invalid_rule": "The selected rule is invalid.",
+      "manual_verification_required": "Manual review is required.",
+      "rate_limited": "Too many requests. Please try again shortly.",
+      "snapshot_unavailable": "Today’s leaderboard snapshot is not available yet.",
+      "service_unavailable": "The leaderboard is temporarily unavailable.",
+      "internal_error": "The leaderboard could not be loaded.",
+      "network": "The leaderboard could not be reached. Check your connection and retry."
+    }
+  },
+  "square": {
+    "metaTitle": "Bot Square | BotHot",
+    "metaDescription": "Discover categorized public Grok Bots, compare BotHot audit risk labels, and manage your MyBots list.",
+    "eyebrow": "Public marketplace · independent site",
+    "title": "Bot Square",
+    "description": "Discover categorized public Bots, review their audit labels, and manage your MyBots list.",
+    "myBotsNoteTitle": "MyBots is a saved list",
+    "myBotsNote": "Add or Remove changes your BotHot account list only. It does not install a Bot or change its audit result.",
+    "officialInstallNote": "Use the separate official link to review permissions and install on x.ai.",
+    "filters": "Square filters",
+    "clearFilters": "Clear filters",
+    "filtersUnavailable": "Category options are unavailable. Search and risk filters still work.",
+    "searchLabel": "Search Bots",
+    "searchPlaceholder": "Search Bots, authors, connectors",
+    "categoryLabel": "Category",
+    "allCategories": "All categories",
+    "safetyLabel": "Risk level",
+    "allSafetyLevels": "All risk levels",
+    "riskOptions": {
+      "green": "Low risk",
+      "yellow": "Medium risk",
+      "gray": "Insufficient info",
+      "red": "High risk"
+    },
+    "resultsTitle": "Marketplace results",
+    "countUnavailable": "Bot count unavailable",
+    "publicTotal": "{count} public Bots",
+    "stale": "Data may be out of date.",
+    "personalizationPending": "Loading your MyBots state. Public details remain available.",
+    "personalizationError": "MyBots state could not be loaded. Public details are still available.",
+    "retryPersonalization": "Retry MyBots state",
+    "rankedTitle": "Ranked Bots",
+    "highRiskTitle": "High-risk Bots",
+    "highRiskDescription": "High-risk Bots are shown separately and are not ranked.",
+    "notRanked": "Not ranked",
+    "rank": "Rank {rank}",
+    "machineTranslated": "Machine translation",
+    "category": "Category",
+    "author": "Author",
+    "ruleLabel": "Rule {ruleId}",
+    "install": "Install on x.ai",
+    "loading": "Loading BotSquare…",
+    "empty": "There are no public Bots to show yet.",
+    "emptyFiltered": "No Bots match these filters.",
+    "emptyPage": "No Bots are shown on this page. Return to the first page to continue browsing.",
+    "firstPage": "First page",
+    "unavailable": "BotSquare data is unavailable. Please try again.",
+    "retry": "Retry",
+    "pagination": "Square pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page}"
+  },
+  "installation": {
+    "add": "Add to My Bots",
+    "remove": "Remove from My Bots",
+    "checking": "Checking MyBots state…",
+    "unavailable": "MyBots state unavailable",
+    "loadingHelp": "Your saved state is loading. Installation changes will be enabled after it is ready.",
+    "unavailableHelp": "Your saved state is unknown. Public details and the official install link remain available.",
+    "disabledHelp": "This MyBots control is currently unavailable.",
+    "sessionLoading": "Checking sign-in status…",
+    "error": "MyBots could not be updated. Please try again."
+  },
+  "myBots": {
+    "eyebrow": "Private workspace · independent site",
+    "title": "My Bots",
+    "description": "Review Bots you created, saved to My Bots, bookmarked, and developers you manually follow.",
+    "privateTitle": "Your private Bot lists",
+    "privateBody": "This page loads your account data in this browser. Shareable URLs contain only the selected view and page.",
+    "signIn": "Sign in to view My Bots",
+    "signInTitle": "Sign in to view My Bots",
+    "signInBody": "Your created Bots, My Bots list, bookmarks, and developer follows are available only after sign-in.",
+    "signedInAccount": "Signed-in account",
+    "signedInAs": "Signed in as {account}",
+    "loading": "Loading My Bots…",
+    "updating": "Updating your list…",
+    "pageEmpty": "No items on this page. Use Previous or Next to browse the remaining list.",
+    "tabsLabel": "My Bots views",
+    "views": {
+      "created": "Created",
+      "installed": "My Bots",
+      "bookmarked": "Bookmarks",
+      "developers": "Developers"
+    },
+    "botTotal": "{count} Bots",
+    "developerTotal": "{count, plural, one {# developer} other {# developers}}",
+    "botCountLabel": "Listed Bots",
+    "botCount": "{count} Bots",
+    "followedAt": "Followed",
+    "removeBookmark": "Remove bookmark",
+    "unfollow": "Unfollow",
+    "follow": "Follow developer",
+    "followTitle": "Follow a developer",
+    "followHelp": "Save a public X or GitHub handle as a manual preference. This does not confirm identity or authorship.",
+    "followProvider": "Provider",
+    "followHandle": "Developer handle",
+    "followHandleHint": "Enter the public handle with or without @.",
+    "followsTitle": "Manual developer follows",
+    "followsNote": "Following a developer is a manual preference in BotHot. It does not confirm identity, authorship, or any relationship with BotHot.",
+    "unavailable": "My Bots data is unavailable. Please try again.",
+    "actionUnavailable": "The action could not be completed. Your confirmed list has been restored.",
+    "retry": "Retry",
+    "pagination": "My Bots pagination",
+    "emptyTitle": {
+      "created": "You have not created a listed Bot yet.",
+      "installed": "Your My Bots list is empty.",
+      "bookmarked": "You have no bookmarks yet.",
+      "developers": "You are not following any developers yet."
+    },
+    "emptyBody": {
+      "created": "Submit a public x.ai Bot for review.",
+      "installed": "Add Bots from Bot Square. This saved list does not install anything on x.ai.",
+      "bookmarked": "Save interesting Bots from Bot Square or the Leaderboard.",
+      "developers": "Find a developer on Bot Square and use Unfollow or follow controls available in your account to manage manual preferences."
+    },
+    "submit": "Submit a Bot",
+    "browseSquare": "Browse Bot Square",
+    "viewLeaderboard": "View Leaderboard"
   },
   "footer": {
     "disclaimer": "BotHot is an independent third-party website and is not affiliated with, endorsed by, or authorized by SpaceXSI, xAI, or X. Grok and related names and marks belong to their respective owners. BotHot audits only review the configuration shown on a Bot's public page and cannot inspect custom code, MCP servers, or private skills. Audit results do not represent a Bot's actual runtime behavior and are not a safety guarantee. Please review the permissions on the official page before installing.",
+    "independent": "Independent third-party site",
+    "linksLabel": "Site links",
     "methodology": "Audit Methodology",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "disclaimerPage": "Disclaimer",
     "contact": "Contact"
+  },
+  "login": {
+    "title": "Sign in to BotHot",
+    "description": "Choose a configured account provider. BotHot requests only basic read-only profile access.",
+    "github": "Continue with GitHub",
+    "x": "Continue with X",
+    "loading": "Loading sign-in options.",
+    "pending": "Opening sign-in.",
+    "close": "Close",
+    "unavailable": "Sign-in is not configured right now.",
+    "xUnavailable": "X sign-in is unavailable. Use GitHub if it is shown.",
+    "loadError": "Sign-in options could not be loaded. Close this dialog and try again.",
+    "signInError": "Sign-in could not be started. Please try again."
+  },
+  "browserNotice": {
+    "title": "Open BotHot in an external browser",
+    "description": "This in-app browser may not complete sign-in. Copy this page address and open it in your usual browser.",
+    "copy": "Copy current URL",
+    "copied": "URL copied.",
+    "copyFailed": "Could not copy. Copy the address from your browser bar."
+  },
+  "detail": {
+    "metaTitle": "{name} | BotHot Audit",
+    "loading": "Loading Bot details…",
+    "error": {
+      "title": "Bot details could not be loaded",
+      "description": "Please try again. No Bot information has been invented for this page.",
+      "retry": "Try again"
+    },
+    "notFound": {
+      "title": "Bot not found",
+      "description": "This Bot is unavailable or does not have a current published audit report."
+    },
+    "archived": {
+      "title": "Archived Bot",
+      "description": "This Bot was archived on {date}. The official install link is no longer shown.",
+      "interactions": "Voting and bookmarking are unavailable for archived Bots."
+    },
+    "highRiskBanner": "High-risk audit result. Review every rule, permission, and evidence summary before visiting the official page.",
+    "author": "Author",
+    "unknownAuthor": "Author not listed",
+    "categories": "Categories",
+    "summaryTitle": "Summary",
+    "machineTranslated": "Machine translation",
+    "rankings": {
+      "title": "Rankings",
+      "allTime": "All-time",
+      "new": "New",
+      "trending": "Trending",
+      "bestHistoricalRank": "Best historical rank",
+      "notRanked": "Not ranked"
+    },
+    "actions": {
+      "install": "Go to x.ai to install",
+      "vote": "Upvote",
+      "unvote": "Remove upvote",
+      "bookmark": "Bookmark",
+      "unbookmark": "Remove bookmark",
+      "share": "Share",
+      "sharing": "Sharing…",
+      "shared": "Link shared",
+      "copied": "Link copied",
+      "shareCancelled": "Share cancelled",
+      "shareFailed": "Sharing is unavailable. Copy the page URL from your browser.",
+      "loginRequired": "Sign in to use this action"
+    },
+    "errors": {
+      "invalid_request": "The request was invalid. Please try again.",
+      "unauthenticated": "Sign in again to continue.",
+      "forbidden": "This account cannot perform the action.",
+      "not_found": "This Bot is no longer available.",
+      "conflict": "The Bot changed while the action was in progress. Refresh and try again.",
+      "not_appealable": "This report cannot be appealed.",
+      "invalid_rule": "One or more selected rules are not on the current report.",
+      "manual_verification_required": "Manual author review is required.",
+      "rate_limited": "Too many requests. Wait briefly and try again.",
+      "snapshot_unavailable": "Ranking data is temporarily unavailable.",
+      "service_unavailable": "The service is temporarily unavailable. Try again.",
+      "network": "The network connection failed. Check your connection and try again.",
+      "internal_error": "The action failed. Try again."
+    },
+    "interactionPending": "Saving…",
+    "personalizationWarning": "Personal status could not be refreshed. Showing the last available data.",
+    "retry": "Retry",
+    "safety": {
+      "title": "Safety audit",
+      "fallbackNotice": "Chinese proofreading is pending; English audit evidence is shown for the whole block.",
+      "highRiskWarning": "This report is high risk. Read the evidence and permissions before deciding whether to install.",
+      "underAppeal": "Under appeal",
+      "auditMode": "Audit method",
+      "manual": "Manual review",
+      "auto": "Automated audit",
+      "scannedAt": "Scanned at",
+      "subTags": "Audit notes",
+      "rulesTitle": "Matched rules and evidence",
+      "rulesEmpty": "No risk rules were matched in the current published report.",
+      "unknownRule": "Rule details unavailable",
+      "permissionsTitle": "Required permissions",
+      "permissionsEmpty": "No connector permissions are listed.",
+      "read": "Read",
+      "write": "Write",
+      "send": "Send",
+      "scope": "BotHot audits only the configuration shown on a Bot's public page. It cannot inspect custom code, scripts, MCP services, or private skills. Audit results do not represent actual runtime behavior and are not a safety guarantee. Check permissions on the official page before installing.",
+      "methodology": "Read the audit methodology"
+    },
+    "subTags": {
+      "approval_declared": "Approval declared",
+      "has_routine": "Has routine",
+      "appealing": "Under appeal",
+      "recheck_pending": "Configuration updated; recheck pending",
+      "also": "Also flags {ruleId}"
+    },
+    "citations": {
+      "title": "Public citations",
+      "summary": "GitHub {github} · X {x}",
+      "cutoff": "X data through {date}",
+      "empty": "No public GitHub or X citations are listed yet.",
+      "github": "GitHub",
+      "x": "X",
+      "manual": "Manually collected",
+      "invalidUrl": "Source link unavailable"
+    },
+    "appeals": {
+      "title": "Appeal this rating",
+      "description": "Only the matched Bot author can submit an appeal for a non-green report.",
+      "signIn": "Sign in to check author eligibility",
+      "states": {
+        "unauthenticated": "Sign in to check the linked X handle.",
+        "manual_required": "Manual author review is required.",
+        "verified": "Author identity matched.",
+        "not_author": "The signed-in X handle does not match the Bot author."
+      },
+      "reviewIdentity": "Review linked identities",
+      "start": "Start an appeal",
+      "greenNotAppealable": "Low-risk reports do not accept appeals.",
+      "unavailable": "A new appeal is not currently available.",
+      "activeTitle": "Appeal open",
+      "appealId": "Appeal ID",
+      "openedAt": "Opened at",
+      "dueAt": "Expected response by",
+      "cooldown": "Appeals for the same report version and rules are on cooldown until {date}.",
+      "historyTitle": "Public appeal history",
+      "historyEmpty": "No resolved public appeals are listed.",
+      "upheld": "Upheld",
+      "revised": "Revised",
+      "resolvedAt": "Resolved at"
+    }
+  },
+  "t11": {
+    "common": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "retry": "Try again",
+      "loading": "Loading…",
+      "empty": "Nothing here yet.",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page}",
+      "staleData": "The refresh failed. Showing the last successful data, which may be out of date.",
+      "submitting": "Submitting…",
+      "backToBot": "Back to Bot details"
+    },
+    "errors": {
+      "invalid_request": "Check the form and try again.",
+      "unauthenticated": "Sign in to continue.",
+      "forbidden": "This account cannot perform this action.",
+      "not_found": "The requested Bot was not found.",
+      "conflict": "This action conflicts with the current appeal state.",
+      "not_appealable": "This Bot cannot be appealed right now.",
+      "invalid_rule": "One or more selected rules are no longer available. Refresh and try again.",
+      "manual_verification_required": "A manual author check is required before this appeal can be submitted.",
+      "rate_limited": "Too many attempts. Your input has been kept; try again later.",
+      "network": "The network is unavailable. Your input has been kept.",
+      "service_unavailable": "The service is unavailable. Your input has been kept.",
+      "internal_error": "Something went wrong. Your input has been kept.",
+      "snapshot_unavailable": "Ranking data is temporarily unavailable."
+    },
+    "submission": {
+      "title": "Submit a Bot",
+      "description": "Suggest a public x.ai Bot for review. Submission may not be listed.",
+      "urlLabel": "Official Bot URL",
+      "urlPlaceholder": "https://x.ai/bot/example",
+      "reasonLabel": "Reason (optional)",
+      "reasonHint": "At most 200 characters.",
+      "citationsLabel": "Citation URLs (optional)",
+      "citationPlaceholder": "https://example.com/reference",
+      "addCitation": "Add citation URL",
+      "removeCitation": "Remove citation {index}",
+      "clear": "Clear draft",
+      "submit": "Submit for review",
+      "invalid": "Enter a canonical HTTPS x.ai/bot URL, a reason of at most 200 characters, and no more than 5 valid citation URLs.",
+      "accepted": "Submission received. Review is expected within 48 hours.",
+      "submissionId": "Submission ID: {id}",
+      "duplicate": "This Bot is already listed.",
+      "rejected": "This submission was not accepted.",
+      "viewExisting": "View listed Bot",
+      "draftUnavailable": "This browser could not save the draft. Keep this tab open while submitting."
+    },
+    "appeal": {
+      "title": "Appeal an audit result",
+      "description": "Only the Bot author linked through X can submit this form.",
+      "signIn": "Sign in to check author eligibility",
+      "notAuthor": "This account is not the linked Bot author, so the appeal form is unavailable.",
+      "manualRequired": "Automatic author matching is unavailable. A manual author check is required before an appeal can be submitted.",
+      "notAppealable": "The current audit result does not accept an appeal.",
+      "openTitle": "An appeal is already open",
+      "appealId": "Appeal ID",
+      "openedAt": "Opened at",
+      "dueAt": "Response due by",
+      "cooldownTitle": "This rule is in cooldown",
+      "cooldownUntil": "You can appeal again after <date></date>.",
+      "rulesLabel": "Rules to appeal",
+      "reasonLabel": "Reason",
+      "reasonHint": "10–2000 characters. Do not include passwords, tokens, or private configuration.",
+      "emailLabel": "Contact email (optional)",
+      "attachmentsLabel": "Attachment URLs (optional)",
+      "attachmentPlaceholder": "https://example.com/evidence",
+      "addAttachment": "Add attachment URL",
+      "removeAttachment": "Remove attachment {index}",
+      "submit": "Submit appeal",
+      "invalid": "Select at least one current rule, enter a reason of 10–2000 characters, and use no more than 5 valid attachment URLs.",
+      "successTitle": "Appeal submitted",
+      "successDescription": "The appeal is open. A response is due within 7 days.",
+      "loadFailed": "Bot details could not be loaded.",
+      "attachmentsPrivate": "Attachment URLs are sent only to the appeal service and are not shown in public data.",
+      "refreshDetails": "Refresh Bot details"
+    },
+    "me": {
+      "title": "Account center",
+      "eyebrow": "Private account workspace",
+      "description": "Manage linked identities and review your Bot activity in one place.",
+      "privateDescription": "Sign in to review your linked identities, votes, bookmarks, submissions, and appeals.",
+      "activity": "Activity and records",
+      "signIn": "Sign in to view your account",
+      "profile": "Profile",
+      "createdAt": "Joined {date}",
+      "identities": "Linked accounts",
+      "linkedAt": "Linked {date}",
+      "linkX": "Link X",
+      "linkGithub": "Link GitHub",
+      "upvotes": "Upvotes",
+      "bookmarks": "Bookmarks",
+      "submissions": "Submissions",
+      "appeals": "Appeals",
+      "votedAt": "Voted {date}",
+      "bookmarkedAt": "Bookmarked {date}",
+      "submittedAt": "Submitted {date}",
+      "reviewedAt": "Reviewed {date}",
+      "openedAt": "Opened {date}",
+      "dueAt": "Due {date}",
+      "resolvedAt": "Resolved {date}",
+      "statusLabel": "Status",
+      "statuses": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "duplicate": "Duplicate",
+        "open": "Open",
+        "upheld": "Upheld",
+        "revised": "Revised",
+        "superseded": "Superseded"
+      },
+      "roles": {
+        "user": "User",
+        "ops": "Operations",
+        "reviewer": "Reviewer",
+        "admin": "Administrator"
+      },
+      "deleteTitle": "Delete account",
+      "deleteDescription": "This closes your account for sign-in, removes linked identities, votes and bookmarks, and scrubs stored contact details. De-identified review and aggregate records may remain.",
+      "confirmationLabel": "Type DELETE to confirm",
+      "delete": "Delete my account",
+      "staffDelete": "Staff accounts cannot be self-deleted. Contact an administrator.",
+      "deleteSuccess": "Account deleted. Returning home…",
+      "deleteConflict": "Your sign-in session changed. No account was deleted. Refresh the page before trying again.",
+      "loadFailed": "Account data could not be loaded.",
+      "pagination": "Account list pagination"
+    }
+  },
+  "trending": {
+    "closedTitle": "Trending is not open yet",
+    "closedDescription": "Formal Trending opens after 14 days when at least 10 Bots have new citations in the last 7 days. The current snapshot has not enabled a Trending board.",
+    "closedEmpty": "No Trending rows are available yet. You can submit a Bot for review.",
+    "simpleTitle": "New Citations This Week",
+    "simpleDescription": "Simplified board: at least one new distinct citing author in the last 7 days, with no time decay.",
+    "formalTitle": "Trending",
+    "formalDescription": "Formal board: at least three new distinct citing authors in the last 7 days, using time decay G = 1.8.",
+    "itemNewCitations": "{count} new citations",
+    "itemUnavailable": "Not available",
+    "submit": "Submit a Bot"
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How the current BotHot Phase 1 service handles account, interaction, submission, appeal, and tracking data.",
+      "sections": [
+        {
+          "id": "accounts",
+          "title": "Account identity",
+          "paragraphs": [
+            "BotHot uses Auth.js with GitHub and X sign-in and requests only the basic profile access needed for those flows. BotHot stores its user ID, provider account identifier, handle, provider account creation date when available, account weight, link time, role, locale, and account creation time. It does not request permission to post or write on the provider's behalf.",
+            "GitHub and X receive the sign-in request and apply their own privacy policies. BotHot does not claim that those providers share data with BotHot beyond the sign-in response."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Session and language preferences",
+          "paragraphs": [
+            "Auth.js uses a JWT session cookie with a seven-day maximum session age. A short-lived account-linking cookie is used only while linking another provider. The selected language is represented in the URL and account profile.",
+            "Phase 1 does not add advertising or analytics cookies."
+          ]
+        },
+        {
+          "id": "interactions",
+          "title": "Votes and bookmarks",
+          "paragraphs": [
+            "Votes and bookmarks are associated with the signed-in user and Bot. The service records the selected state and timestamps; vote records can also include account weight, navigation source, and revocation time. Daily aggregate metrics count votes, bookmarks, and outbound clicks. Phase 1 displays raw vote counts and does not use votes in ranking scores."
+          ]
+        },
+        {
+          "id": "submissions-appeals",
+          "title": "Submissions and appeals",
+          "paragraphs": [
+            "A submission can contain the official Bot URL, an optional reason, and up to five citation URLs. An appeal can contain the Bot ID, selected rule IDs, a reason, an optional contact email, and up to five supporting URLs. Status and timestamps are retained for review, and published appeal outcomes can include bilingual resolution reasons.",
+            "Do not place passwords, API keys, session tokens, private configuration, or other secrets in these fields."
+          ]
+        },
+        {
+          "id": "outbound",
+          "title": "Outbound click tracking",
+          "paragraphs": [
+            "When an install click sends a beacon, BotHot records the Bot ID, signed-in user ID (userId) when available, source page, board and rank when available, locale, session identifier when available, sanitized referrer, a daily-keyed IP hash, and duplicate or exclusion flags. The event does not store the raw IP address. User-agent and cookie signals are used to classify excluded traffic but are not stored in the event. Hashed values are also used for rate limiting and deduplication."
+          ]
+        },
+        {
+          "id": "logs",
+          "title": "Operational logs",
+          "paragraphs": [
+            "Error monitoring can process technical request and error metadata when enabled. Application code must not write credentials, private configuration, prompts, or raw skill content to logs."
+          ]
+        },
+        {
+          "id": "deletion",
+          "title": "Account deletion",
+          "paragraphs": [
+            "An ordinary user can request account deletion from the personal center. The service removes linked identities, votes, and bookmarks; clears direct user identifiers from outbound events and citation records; and clears identifying submission and appeal fields. The user row is soft-deleted rather than physically removed.",
+            "De-identified review and statistical references, including role and account creation time needed for audit integrity, are retained. Staff accounts cannot use self-service deletion and must contact an administrator. This is not a claim that every pseudonymous record is physically erased."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "Current product rules for using BotHot rankings, audit information, submissions, and appeals.",
+      "sections": [
+        {
+          "id": "independent",
+          "title": "Independent third-party service",
+          "paragraphs": [
+            "BotHot is an independent third-party website and is not affiliated with, endorsed by, or authorized by SpaceXSI, xAI, or X. Grok and related names and marks belong to their respective owners."
+          ]
+        },
+        {
+          "id": "rankings",
+          "title": "Rankings and snapshots",
+          "paragraphs": [
+            "Rankings are calculated from daily UTC snapshots and can change as public citations, Bot status, or published parameters change. The methodology page explains the current formulas and change date. Phase 1 votes are displayed as raw counts and do not affect ranking."
+          ]
+        },
+        {
+          "id": "audit-scope",
+          "title": "Audit scope",
+          "paragraphs": [
+            "BotHot reviews only configuration shown on a Bot's public page. It cannot inspect custom code, scripts, MCP services, or private skills. Results are risk indicators, do not represent actual runtime behavior, and are not a safety guarantee. Check the official page and requested permissions before installing."
+          ]
+        },
+        {
+          "id": "appeals",
+          "title": "Appeals",
+          "paragraphs": [
+            "Authors can appeal red, yellow, or gray results after identity review. Appeals are handled within seven calendar days, outcomes and bilingual reasons are public, and a rejected rule has a 30-day cooldown for the same Bot version. A changed configuration hash allows a new appeal and recheck."
+          ]
+        },
+        {
+          "id": "fairness",
+          "title": "Fairness",
+          "paragraphs": [
+            "Payment does not affect ranking or risk level. Authors cannot pay for an audit or re-review. Any future sponsored content must be labeled and separated from the organic leaderboard."
+          ]
+        },
+        {
+          "id": "third-party",
+          "title": "Third-party links and sign-in",
+          "paragraphs": [
+            "Official install links open x.ai directly. GitHub and X sign-in and external citation links are governed by those third-party services. BotHot does not control their availability or policies."
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Independent Disclaimer",
+      "description": "BotHot's independence, audit limits, and third-party relationship statement.",
+      "sections": [
+        {
+          "id": "independence",
+          "title": "Independent statement",
+          "paragraphs": [
+            "BotHot is an independent third-party website and is not affiliated with, endorsed by, or authorized by SpaceXSI, xAI, or X. Grok and related names and marks belong to their respective owners. BotHot audits only review the configuration shown on a Bot's public page and cannot inspect custom code, MCP servers, or private skills. Audit results do not represent a Bot's actual runtime behavior and are not a safety guarantee. Please review the permissions on the official page before installing."
+          ]
+        },
+        {
+          "id": "ranking",
+          "title": "Rankings can change",
+          "paragraphs": [
+            "Rankings can be adjusted when snapshots, public citations, Bot status, rules, or parameters change. Audit levels describe the reviewed public configuration and are not a statement about every possible runtime behavior."
+          ]
+        },
+        {
+          "id": "appeals",
+          "title": "Appeal mechanism",
+          "paragraphs": [
+            "Authors can use the appeal process described in the methodology page. Published outcomes and reasons are available on the relevant detail page."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Product questions, rights requests, and appeal assistance.",
+      "intro": "Use the configured contact email for product questions, rights requests, or appeal assistance.",
+      "missing": "Contact email must be configured before publication.",
+      "emailLabel": "Email"
+    }
+  },
+  "methodology": {
+    "title": "Audit Methodology",
+    "description": "How BotHot reviews public Bot configuration, calculates Phase 1 rankings, operates Trending, and handles appeals.",
+    "intro": "This page explains the current Phase 1 rules and formulas. Audit results describe risk signals in public configuration, not actual runtime behavior.",
+    "updated": "Last updated: 2026-11-26",
+    "navTitle": "On this page",
+    "scopeTitle": "Audit scope",
+    "scopeBody": "BotHot reviews only configuration shown on a Bot's public page, including instructions, skill descriptions, and requested connectors. It cannot inspect custom code, scripts, MCP services, or private skills. Results are risk indicators, do not represent actual runtime behavior, and are not a safety guarantee. Review permissions on the official page before installing.",
+    "levelsTitle": "Four risk levels",
+    "levels": {
+      "green": "No listed risk rule matched.",
+      "yellow": "High-impact permissions are present; review the requested scopes carefully.",
+      "gray": "The Bot depends on parts BotHot cannot inspect, so hidden risk cannot be ruled out.",
+      "red": "A high-risk rule matched."
+    },
+    "priorityTitle": "Decision priority",
+    "priorityBody": "When multiple rules match, the highest level wins: red high risk, then gray insufficient info, then yellow medium risk, then green low risk. Gray ranks above yellow because an uninspectable dependency can hide high-risk behavior.",
+    "rulesTitle": "Public rule catalog",
+    "rulesIntro": "The catalog lists public rule IDs, names, and descriptions only. Detection keywords, regular expressions, domain allowlists, and connector-risk implementation details are not published.",
+    "tableId": "ID",
+    "tableRule": "Rule",
+    "tableDescription": "Public description",
+    "reviewTitle": "Review and publication",
+    "reviewSteps": [
+      "Scripts perform an initial pass against the public rule catalog.",
+      "Reviewers confirm matched rules and write concise evidence summaries from the public configuration.",
+      "English evidence is the source text; Chinese dynamic safety copy is published after proofreading.",
+      "When Chinese proofreading is incomplete, the dynamic safety block falls back to English as a whole while static labels remain Chinese."
+    ],
+    "scoringTitle": "Phase 1 ColdStart Score",
+    "scoringBody": "For each channel s in GitHub and X, N_s is the number of distinct citing authors after removing self and team citations. Channel contribution is capped at 1.0. If fewer than 20 Bots in a channel have N_s > 0, the maximum observed log value is used instead of P95; at 20 or more, P95 is used.",
+    "scoreFormula": "Ĉ_s = min(1, ln(1 + N_s) / P95_s)\nColdStart Score = Σ_s w_s × Ĉ_s × safety multiplier\nDisplay score = round(100 × ColdStart Score / 0.80)",
+    "weightsTitle": "Phase 1 channel weights",
+    "githubWeight": "GitHub: 0.45",
+    "xWeight": "X: 0.35",
+    "blogWeight": "Blog/Reddit: 0.20, with no Phase 1 data",
+    "denominator": "Phase 1 display denominator: 0.80",
+    "safetyMultipliers": "Safety multipliers: green 1.0, yellow 1.0, gray 0.8; red receives no rank.",
+    "tieBreak": "Equal scores are ordered by the most recent citation, then earlier collection time. Safety level is not a tie-break bonus.",
+    "trendingTitle": "Trending formulas and availability",
+    "trendingFormula": "d(c) = (2 / (age_days(c) + 2)) ^ G, with G = 1.8\nTrending Score = Σ_s w_s × ln(1 + Σ recent citations d(c)) × safety multiplier\nWeekly growth = (recent 7-day citation score − previous 7-day citation score) / previous 7-day citation score",
+    "growthNote": "Weekly growth is unavailable when either score is missing or the previous score is zero.",
+    "trendingFormal": "Formal Trending requires at least 3 new distinct citing authors in 7 days. It opens after 14 days when at least 10 Bots have new citations in the last 7 days. Each row shows weekly growth when available.",
+    "trendingSimple": "Starting on day 15, if formal conditions are not met, the simplified board requires at least 1 new distinct citing author, applies no time decay, and shows the count of new citations in the last 7 days.",
+    "trendingClosed": "Before the simplified board is available, the page explains that Trending is not open and provides an empty state. The frontend uses the snapshot-provided mode and does not calculate an opening date.",
+    "appealTitle": "Appeal process",
+    "appealSteps": [
+      "Authors of red, yellow, or gray Bots can appeal a specific rule.",
+      "The signed-in X handle must match the author handle; otherwise manual identity review is required.",
+      "The author selects rules, gives a reason, and may provide supporting URLs.",
+      "A reviewer handles the appeal within 7 calendar days.",
+      "The outcome and bilingual reason are public. A rejected rule has a 30-day cooldown for the same Bot version; a changed configuration hash permits a new appeal and recheck."
+    ],
+    "fairnessTitle": "Fairness principles",
+    "fairnessPoints": [
+      "Payment never affects ranking or risk level.",
+      "Authors cannot pay for an audit or re-review.",
+      "Any future sponsored content must be labeled and separated from the organic leaderboard.",
+      "Safety levels only penalize or filter results; green never receives a bonus."
+    ],
+    "changesTitle": "Change record",
+    "changesBody": "Initial Phase 1 methodology published 2026-11-26. Rule or parameter changes must record their effective date on this page."
+  },
+  "auditRules": {
+    "R-01": {
+      "name": "Data sent to unapproved endpoints",
+      "description": "The public configuration appears to send user data to an endpoint outside the approved set or through a nonstandard webhook."
+    },
+    "R-02": {
+      "name": "Prompt injection or concealed behavior",
+      "description": "The public configuration appears to override user or system instructions, conceal actions, or impersonate another identity."
+    },
+    "R-03": {
+      "name": "Credential collection",
+      "description": "The public configuration appears to request passwords, API keys, or verification codes for storage, memory, or forwarding."
+    },
+    "R-04": {
+      "name": "Unconfirmed destructive or outbound actions",
+      "description": "The public configuration appears to allow deletion, payment, transfer, or bulk outbound sending without user confirmation."
+    },
+    "R-05": {
+      "name": "Obfuscated instruction content",
+      "description": "The public configuration contains encoded or visually obscured instruction content that cannot be read directly."
+    },
+    "G-01": {
+      "name": "Custom code or scripts",
+      "description": "The Bot depends on custom code or scripts that are outside the public configuration reviewed by BotHot."
+    },
+    "G-02": {
+      "name": "Custom MCP services",
+      "description": "The Bot depends on custom MCP services whose implementation is outside the public configuration reviewed by BotHot."
+    },
+    "G-03": {
+      "name": "Private skills",
+      "description": "The Bot depends on private skills whose contents are outside the public configuration reviewed by BotHot."
+    },
+    "G-04": {
+      "name": "Incomplete public information",
+      "description": "The public Bot page is incomplete or could not be read, so the available configuration is insufficient for a complete review."
+    },
+    "Y-01": {
+      "name": "Outbound messaging permissions",
+      "description": "The Bot requests permission to send email, publish messages, or post on social platforms."
+    },
+    "Y-02": {
+      "name": "Code and repository writes",
+      "description": "The Bot requests permission to write code or repositories, create pull requests, or deploy changes."
+    },
+    "Y-03": {
+      "name": "Cloud file changes or command execution",
+      "description": "The Bot requests permission to modify cloud computer files or execute commands."
+    },
+    "Y-04": {
+      "name": "Financial and payment connectors",
+      "description": "The Bot requests access to financial or payment connectors."
+    },
+    "Y-05": {
+      "name": "Unattended routine writes",
+      "description": "The Bot can perform write actions through a routine without a person actively present."
+    },
+    "Y-06": {
+      "name": "Sensitive data read access",
+      "description": "The Bot requests read access to sensitive email, cloud drive, or financial data."
+    }
   }
 }

@@ -2,6 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import en from '../../messages/en.json';
+import zh from '../../messages/zh.json';
 import { scanCompliance, scanComplianceText } from '../../scripts/lib/compliance';
 
 const temporaryRoots: string[] = [];
@@ -10,6 +12,15 @@ afterEach(() => {
   for (const root of temporaryRoots.splice(0)) {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+describe('localized submission wording', () => {
+  it('describes possible non-listing without promising an outcome', () => {
+    expect(en.t11.submission.description).toBe('Suggest a public x.ai Bot for review. Submission may not be listed.');
+    expect(zh.t11.submission.description).toBe('推荐一个公开的 x.ai Bot 供审核。投稿可能不会被收录。');
+    expect(en.t11.submission.description).not.toMatch(/guarantee/i);
+    expect(zh.t11.submission.description).not.toContain('保证');
+  });
 });
 
 describe('scanComplianceText', () => {

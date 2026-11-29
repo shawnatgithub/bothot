@@ -37,8 +37,13 @@ Thumbs.db
 
 # Local agent logs
 .agent-logs/
+.taste-skill/
 
 # Prisma
 prisma/*.db
 src/generated/
 .data/
+
+# Local-only reference material & design prototypes (never ship)
+reference-ui/
+public/design-preview/

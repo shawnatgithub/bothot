@@ -7,4 +7,108 @@
   --color-risk-yellow: #d97706;
   --color-risk-gray: #6b7280;
   --color-risk-red: #dc2626;
+
+  /* T-13 审计工作台（深色 Hero 与表格语言） */
+  --color-hero: #0b1220;
+  --color-hero-raised: #16223b;
+  --color-hero-ink: #e7eef7;
+  --color-hero-muted: #9fb2c8;
+  --color-hero-dim: #64748b;
+  --color-hero-line: #1e293b;
+  --color-hero-accent: #38bdf8;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-app-bg: var(--app-bg);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-subtle: var(--app-surface-subtle);
+  --color-app-ink: var(--app-ink);
+  --color-app-muted: var(--app-muted);
+  --color-app-border: var(--app-border);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-soft: var(--app-accent-soft);
+  --radius-app: var(--app-radius);
+  --text-xs: var(--app-text-xs);
+  --text-sm: var(--app-text-sm);
+  --text-base: var(--app-text-base);
+  --text-lg: var(--app-text-lg);
+  --text-xl: var(--app-text-xl);
+  --text-2xl: var(--app-text-2xl);
+}
+
+:root {
+  --app-bg: #f6f5f1;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #fbfaf7;
+  --app-ink: #181817;
+  --app-muted: #6d6962;
+  --app-border: #e5e1d9;
+  --app-accent: #0284c7;
+  --app-accent-soft: #edf7fc;
+  --app-focus: #0284c7;
+  --app-radius: 0.75rem;
+  --app-sidebar-width: 15.5rem;
+  --app-header-height: 7.875rem;
+  /* Existing board toolbar consumes this shell-owned offset. */
+  --header-height: var(--app-header-height);
+  --app-text-xs: 0.75rem;
+  --app-text-sm: 0.875rem;
+  --app-text-base: 1rem;
+  --app-text-lg: 1.125rem;
+  --app-text-xl: 1.25rem;
+  --app-text-2xl: 1.5rem;
+}
+
+@layer components {
+  .leaderboard-mobile-risk {
+    @media (min-width: 48rem) {
+      display: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 0;
+    font-size: var(--app-text-base);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--app-accent-soft);
+    color: var(--app-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--app-focus);
+    outline-offset: 3px;
+  }
+
+  dialog::backdrop {
+    background: rgb(24 24 23 / 0.35);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --app-header-height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

@@ -1,0 +1,24 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/daily-snapshot",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/github-citations",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/cron/cleanup-raw",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/cleanup-events",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/news",
+      "schedule": "0 */6 * * *"
+    }
+  ]
+}

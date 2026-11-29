@@ -129,6 +129,8 @@ model User {
   reviewedSubs     Submission[]          @relation("SubmissionReviewer")
   votes            InSiteVote[]
   bookmarks        Bookmark[]
+  installations    UserBotInstallation[]
+  developerFollows DeveloperFollow[]
   outboundClicks   OutboundClickEvent[]
   appeals          Appeal[]              @relation("AppealSubmitter")
   resolvedAppeals  Appeal[]              @relation("AppealResolver")
@@ -190,6 +192,7 @@ model Bot {
   submissions    Submission[]
   votes          InSiteVote[]
   bookmarks      Bookmark[]
+  installations  UserBotInstallation[]
   outboundClicks OutboundClickEvent[]
   dailyMetrics   InSiteMetricsDaily[]
   snapshots      RankingsSnapshot[]
@@ -412,6 +415,32 @@ model Bookmark {
 
   @@id([userId, botId])
   @@map("bookmarks")
+}
+
+model UserBotInstallation {
+  userId  String   @map("user_id")
+  botId   String   @map("bot_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bot  Bot  @relation(fields: [botId], references: [id], onDelete: Cascade)
+
+  @@id([userId, botId])
+  @@index([botId, createdAt])
+  @@map("user_bot_installations")
+}
+
+model DeveloperFollow {
+  userId          String       @map("user_id")
+  provider        AuthProvider
+  handleNormalized String      @map("handle_normalized")
+  createdAt       DateTime     @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, provider, handleNormalized])
+  @@index([provider, handleNormalized])
+  @@map("developer_follows")
 }
 
 // ==================== 埋点、汇总与榜单快照 ====================
