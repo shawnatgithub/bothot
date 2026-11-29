@@ -21,7 +21,9 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "news:seed": "tsx scripts/news/seed-news-sources.ts",
+    "news:fetch": "tsx scripts/news/fetch-news.ts --force"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

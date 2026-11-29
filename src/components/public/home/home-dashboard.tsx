@@ -370,6 +370,12 @@ export async function HomeDashboard({
             <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-app-surface/60">{t('newsIndex')}</p>
             <h2 id="home-news-title" className="mt-2 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">{t('newsTitle')}</h2>
             <p className="mt-3 max-w-md text-sm leading-6 text-app-surface/65">{t('newsDescription')}</p>
+            <Link
+              href="/news"
+              className="mt-5 inline-flex min-h-11 items-center rounded-app border border-app-surface/30 px-4 text-sm font-semibold text-app-surface transition-colors hover:border-app-surface"
+            >
+              {t('newsViewAll')}
+            </Link>
           </div>
           <HomeNewsSection locale={locale} news={news} />
         </div>

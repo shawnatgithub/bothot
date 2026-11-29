@@ -18,6 +18,7 @@ const PRIMARY_ITEMS = [
 const SECONDARY_ITEMS = [
   { key: 'new', href: '/new' },
   { key: 'trending', href: '/trending' },
+  { key: 'news', href: '/news' },
 ] as const;
 
 const NAV_LINK_CLASS =
