@@ -4,6 +4,8 @@ import {
   AuthProvider,
   BotSource,
   BotStatus,
+  NewsArticleStatus,
+  NewsTopic,
   ReportStatus,
   SafetyLevel,
   SubmissionStatus,
@@ -30,6 +32,7 @@ const OPS_PERMISSIONS = [
   'bot.archive',
   'report.export',
   'badge.generate',
+  'news.manage',
 ] as const;
 
 const REVIEWER_PERMISSIONS = [
@@ -159,6 +162,8 @@ const AUDIT_ENTITY_TYPES = new Set([
   'badge',
   'user',
   'user_identity',
+  'news_source',
+  'news_article',
 ]);
 
 const AUDIT_STATUSES = new Set<string>([
@@ -166,6 +171,7 @@ const AUDIT_STATUSES = new Set<string>([
   ...Object.values(SubmissionStatus),
   ...Object.values(ReportStatus),
   ...Object.values(AppealStatus),
+  ...Object.values(NewsArticleStatus),
 ]);
 
 const IDENTIFIER_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
@@ -253,6 +259,9 @@ const AUDIT_FIELD_VALIDATORS = {
   result: (value) => isOneOf(value, new Set(['success', 'failure', 'denied'])),
   locale: (value) => isOneOf(value, new Set(['en', 'zh'])),
   source: (value) => isOneOf(value, new Set<string>(Object.values(BotSource))),
+  slug: isIdentifier,
+  topic: (value) => isOneOf(value, new Set<string>(Object.values(NewsTopic))),
+  trigger: isCode,
   ruleId: isIdentifier,
   versionId: isIdentifier,
   botId: isIdentifier,
@@ -263,6 +272,7 @@ const AUDIT_FIELD_VALIDATORS = {
   canonicalKey: isCanonicalKey,
   officialUrl: isOfficialUrl,
   enabled: (value) => typeof value === 'boolean',
+  autoApprove: (value) => typeof value === 'boolean',
   count: (value) =>
     typeof value === 'number' && Number.isSafeInteger(value) && value >= 0,
   accountWeight: (value) => value === 0.2 || value === 0.6 || value === 1.0,
