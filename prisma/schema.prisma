@@ -109,6 +109,32 @@ enum AppealStatus {
   superseded
 }
 
+// T-14 新闻聚合
+enum NewsSourceKind {
+  rss
+  api
+}
+
+enum NewsTopic {
+  bot
+  agent
+  automation
+  general
+}
+
+enum NewsArticleStatus {
+  approved
+  pending
+  rejected
+  hidden
+}
+
+enum NewsFetchStatus {
+  success
+  partial
+  failed
+}
+
 enum AppealSupersededReason {
   config_changed
   archived
@@ -553,4 +579,80 @@ model SystemConfig {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("system_configs")
+}
+
+// ==================== 新闻聚合（T-14） ====================
+
+model NewsSource {
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  name             String
+  nameZh           String?          @map("name_zh")
+  kind             NewsSourceKind   @default(rss)
+  feedUrl          String           @map("feed_url")
+  siteUrl          String?          @map("site_url")
+  language         String           @default("en")
+  topicFocus       NewsTopic?       @map("topic_focus")
+  config           Json?            // api 类型：JSON 响应字段映射（listPath / fields）
+  autoApprove      Boolean          @default(true) @map("auto_approve")
+  enabled          Boolean          @default(true)
+  fetchIntervalMin Int              @default(60) @map("fetch_interval_min")
+  maxItemsPerFetch Int              @default(20) @map("max_items_per_fetch")
+  lastFetchedAt    DateTime?        @map("last_fetched_at")
+  lastStatus       NewsFetchStatus? @map("last_status")
+  lastError        String?          @map("last_error")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @default(now()) @updatedAt @map("updated_at")
+
+  articles  NewsArticle[]
+  fetchLogs NewsFetchLog[]
+
+  @@index([enabled])
+  @@map("news_sources")
+}
+
+model NewsArticle {
+  id           String            @id @default(cuid())
+  sourceId     String            @map("source_id")
+  externalId   String            @map("external_id")
+  canonicalKey String            @map("canonical_key")
+  url          String
+  title        String
+  summary      String?
+  imageUrl     String?           @map("image_url")
+  author       String?
+  language     String            @default("en")
+  topic        NewsTopic         @default(general)
+  keywords     Json              @default("[]")
+  status       NewsArticleStatus @default(pending)
+  publishedAt  DateTime          @map("published_at")
+  fetchedAt    DateTime          @default(now()) @map("fetched_at")
+  clickCount   Int               @default(0) @map("click_count")
+
+  source NewsSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceId, externalId])
+  @@unique([canonicalKey])
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([topic, status, publishedAt(sort: Desc)])
+  @@index([sourceId, status])
+  @@map("news_articles")
+}
+
+model NewsFetchLog {
+  id         String          @id @default(cuid())
+  sourceId   String          @map("source_id")
+  trigger    String          // cron | manual
+  status     NewsFetchStatus
+  fetched    Int             @default(0)
+  inserted   Int             @default(0)
+  skipped    Int             @default(0)
+  error      String?
+  startedAt  DateTime        @default(now()) @map("started_at")
+  finishedAt DateTime?       @map("finished_at")
+
+  source NewsSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([startedAt(sort: Desc)])
+  @@map("news_fetch_logs")
 }
