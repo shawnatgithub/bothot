@@ -32,6 +32,7 @@ test('renders English mocked cards, categories, badges, and direct x.ai links', 
     .getByText('Discover categorized public Bots, review their audit labels, and manage your MyBots list.', { exact: true });
   await expect(description).toHaveCount(1);
   await expect(description).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Robotic arm assembling space telescope mirrors' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Ranked Bots', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'High-risk Bots', exact: true })).toBeVisible();
 
@@ -76,6 +77,7 @@ test('renders localized Chinese marketplace copy, cards, and machine-translation
   await page.goto('/zh/square?q=中文');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
   await expect(page.getByRole('heading', { level: 1, name: 'Bot 广场', exact: true })).toBeVisible();
+  await expect(page.getByRole('img', { name: '机械臂组装太空望远镜镜片' })).toBeVisible();
   const card = page.locator('[data-bot-id="zh-square-bot"]');
   await expect(card.getByRole('link', { name: '中文助手', exact: true }))
     .toHaveAttribute('href', '/zh/bots/zh-square-bot');

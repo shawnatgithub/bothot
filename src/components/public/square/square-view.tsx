@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
@@ -173,7 +174,7 @@ function SquareViewContent({
   return (
     <div className="min-w-0 bg-app-bg pb-12 text-app-ink">
       <section aria-labelledby="square-title" className="border-b border-app-border bg-app-surface">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center lg:py-10">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:py-10">
           <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">{t('eyebrow')}</p>
             <h1 id="square-title" className="mt-2 text-3xl font-bold tracking-tight text-app-ink sm:text-4xl">
@@ -181,10 +182,21 @@ function SquareViewContent({
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-app-muted sm:text-base">{t('description')}</p>
           </div>
-          <aside className="rounded-app border border-brand-100 bg-app-accent-soft p-4 text-sm leading-6 text-app-ink">
-            <h2 className="font-semibold">{t('myBotsNoteTitle')}</h2>
-            <p className="mt-1 text-app-muted">{t('myBotsNote')}</p>
-            <p className="mt-2 text-app-muted">{t('officialInstallNote')}</p>
+          <aside className="min-w-0 overflow-hidden rounded-app border border-brand-100 bg-app-accent-soft">
+            <Image
+              src="/images/robot-arm.jpg"
+              alt={t('visualAlt')}
+              width={627}
+              height={1024}
+              sizes="(min-width: 1024px) 24rem, 100vw"
+              className="h-48 w-full object-cover sm:h-56"
+              unoptimized
+            />
+            <div className="p-4 text-sm leading-6 text-app-ink">
+              <h2 className="font-semibold">{t('myBotsNoteTitle')}</h2>
+              <p className="mt-1 text-app-muted">{t('myBotsNote')}</p>
+              <p className="mt-2 text-app-muted">{t('officialInstallNote')}</p>
+            </div>
           </aside>
         </div>
       </section>

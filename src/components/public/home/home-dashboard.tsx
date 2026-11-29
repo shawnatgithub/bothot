@@ -1,16 +1,16 @@
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type {
   LeaderboardResponseDTO,
   Locale,
   PublicFiltersDTO,
-  SafetyLevel,
 } from '@/types/api-contract';
 import { RiskBadge } from '@/components/public/leaderboard/risk-badge';
 import type { OfficialNewsView } from '@/lib/news/contracts';
 import { HomeBotPreview } from './home-bot-preview';
 import { HomeNewsSection } from './home-news';
-import { buildSnapshotSummary, getPreviewItems } from './home-view-model';
+import { getPreviewItems } from './home-view-model';
 
 export interface HomeDashboardProps {
   locale: Locale;
@@ -24,7 +24,6 @@ export interface HomeDashboardProps {
 }
 
 const PREVIEW_LIMIT = 3;
-const LEVEL_ORDER: SafetyLevel[] = ['green', 'yellow', 'gray', 'red'];
 const BOARDS = [
   {
     key: 'all_time',
@@ -111,13 +110,6 @@ export async function HomeDashboard({
 }: HomeDashboardProps) {
   const t = await getTranslations({ locale, namespace: 'home' });
   const number = new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : 'en-US');
-  const dateFormatter = new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
-    timeZone: 'UTC',
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-  const summary = buildSnapshotSummary(allTime);
   const snapshotUnavailable = allTimeUnavailable || allTime === null;
   const topItems = getPreviewItems(allTime?.items ?? null, PREVIEW_LIMIT);
   const latestItems = getPreviewItems(latest?.items ?? null, PREVIEW_LIMIT);
@@ -130,7 +122,7 @@ export async function HomeDashboard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(to_right,var(--app-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--app-border)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_right,black,transparent_72%)]"
         />
-        <div className="mx-auto grid max-w-6xl lg:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
+        <div className="mx-auto grid max-w-6xl lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-center">
           <section aria-labelledby="home-hero-title" className="min-w-0 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <p className="flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-app-muted">
               <span aria-hidden="true" className="size-2 rounded-full bg-app-accent" />
@@ -166,53 +158,17 @@ export async function HomeDashboard({
             </p>
           </section>
 
-          <aside
-            aria-labelledby="home-snapshot-title"
-            className="min-w-0 border-t border-app-border bg-app-bg/90 px-4 py-8 sm:px-6 lg:border-l lg:border-t-0 lg:px-8 lg:py-12"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <h2 id="home-snapshot-title" className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-app-muted">
-                {t('snapshotTitle')}
-              </h2>
-              <span aria-hidden="true" className="font-mono text-[0.6875rem] text-app-muted">{t('snapshotIndex')}</span>
-            </div>
-
-            {summary ? (
-              <>
-                <p className="mt-7 text-xs font-medium uppercase tracking-[0.12em] text-app-muted">{t('listedLabel')}</p>
-                <p className="mt-1 font-sans text-6xl font-semibold leading-none tracking-[-0.055em] text-app-ink sm:text-7xl">
-                  {number.format(summary.listedTotal)}
-                </p>
-                <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-app-border py-4 text-sm">
-                  <div>
-                    <dt className="text-xs text-app-muted">{t('snapshotDateLabel')}</dt>
-                    <dd className="mt-1 font-medium text-app-ink">
-                      {dateFormatter.format(new Date(`${summary.snapshotDate}T00:00:00.000Z`))}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-app-muted">{t('revisionLabel')}</dt>
-                    <dd className="mt-1 font-mono font-medium text-app-ink">{number.format(summary.revision)}</dd>
-                  </div>
-                </dl>
-                <h3 className="mt-6 text-sm font-semibold text-app-ink">{t('riskResultsTitle')}</h3>
-                <dl className="mt-3 space-y-2">
-                  {LEVEL_ORDER.map((level) => (
-                    <div key={level} className="flex min-w-0 items-center justify-between gap-3 rounded-app bg-app-surface px-3 py-2.5">
-                      <dt><RiskBadge level={level} /></dt>
-                      <dd className="shrink-0 font-mono text-sm font-semibold text-app-ink">
-                        {number.format(summary.levelTotals[level])}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </>
-            ) : (
-              <div className="mt-7 border-y border-app-border py-7">
-                <p role="status" className="text-sm leading-6 text-app-muted">{t('snapshotUnavailable')}</p>
-              </div>
-            )}
-          </aside>
+          <div className="min-w-0 border-t border-app-border bg-app-bg/90 px-4 py-8 sm:px-6 lg:border-l lg:border-t-0 lg:px-8 lg:py-12">
+            <Image
+              src="/images/automation-network.jpg"
+              alt={t('heroVisualAlt')}
+              width={1280}
+              height={853}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="h-auto w-full rounded-app border border-app-border object-cover"
+              unoptimized
+            />
+          </div>
         </div>
       </div>
 

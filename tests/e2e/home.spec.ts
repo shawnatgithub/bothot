@@ -116,6 +116,16 @@ test('renders the English discovery dashboard with canonical metadata and real r
       .getByRole('link', { name: 'View new Bots' }),
   ).toHaveAttribute('href', '/en/new');
   await expect(main.getByRole('region', { name: 'Explore by category' })).toBeVisible();
+  for (const label of ['01 / SNAPSHOT', '02 / BOARDS', '05 / CATEGORIES', '06 / NEWS']) {
+    await expect(main.getByText(label, { exact: true })).toHaveCount(0);
+  }
+  for (const label of ['BOARDS', 'CATEGORIES', 'NEWS']) {
+    await expect(main.getByText(label, { exact: true })).toBeVisible();
+  }
+  await expect(main.getByRole('heading', { name: 'Audit snapshot' })).toHaveCount(0);
+  await expect(
+    main.getByRole('img', { name: 'Abstract network of connected automation nodes' }),
+  ).toBeVisible();
 
   const news = main.getByRole('region', { name: 'Official-source news' });
   await expect(news.getByRole('status')).toHaveText(
@@ -146,9 +156,15 @@ test('renders the Chinese dashboard with localized metadata, CTAs, and honest ne
   for (const englishLabel of ['01 / SNAPSHOT', '02 / BOARDS', '05 / CATEGORIES', '06 / NEWS']) {
     await expect(main.getByText(englishLabel, { exact: true })).toHaveCount(0);
   }
-  for (const chineseLabel of ['01 / 快照', '02 / 榜单', '05 / 分类', '06 / 新闻']) {
+  for (const chineseLabel of ['榜单', '分类', '新闻']) {
     await expect(main.getByText(chineseLabel, { exact: true })).toBeVisible();
   }
+  await expect(main.getByText('01 / 快照', { exact: true })).toHaveCount(0);
+  await expect(main.getByText('02 / 榜单', { exact: true })).toHaveCount(0);
+  await expect(main.getByRole('heading', { name: '审计快照' })).toHaveCount(0);
+  await expect(
+    main.getByRole('img', { name: '自动化节点互联的抽象网络' }),
+  ).toBeVisible();
 
   const boards = main.getByRole('region', { name: '选择榜单' });
   for (const [name, href] of [
@@ -177,10 +193,26 @@ test('keeps the dashboard within a narrow mobile viewport', async ({ page }) => 
   await page.goto('/en/');
 
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Abstract network of connected automation nodes' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Choose your board' })).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
   ).toBe(true);
+});
+
+test('credits open-license imagery in the footer', async ({ page }) => {
+  await page.goto('/en/');
+
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByRole('link', { name: 'Digital Abstraction: Neural Network Glow' }))
+    .toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Digital_Abstraction_Neural_Network_Glow_(55258890373).jpg');
+  await expect(footer.getByRole('link', { name: 'CC BY 4.0' }))
+    .toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
+  await expect(footer.getByRole('link', { name: 'NASA Webb Telescope Mirrors Installed with Robotic Arm Precision' }))
+    .toHaveAttribute('href', 'https://www.flickr.com/photos/24662369@N07/24544051132');
+  await expect(footer.getByRole('link', { name: 'CC BY 2.0' }))
+    .toHaveAttribute('href', 'https://creativecommons.org/licenses/by/2.0/');
+  await expect(footer).toContainText('Cropped for display.');
 });
 
 test('keeps long BotCard text inside the home grid at 320px', async ({ page }) => {
