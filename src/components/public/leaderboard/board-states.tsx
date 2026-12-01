@@ -7,7 +7,16 @@ export function BoardSkeleton() {
   return (
     <div aria-busy="true" role="status" aria-label={t('loading')} className="grid gap-4 md:grid-cols-2">
       {Array.from({ length: 6 }, (_, index) => (
-        <div key={index} aria-hidden="true" className="h-48 animate-pulse rounded-app border border-app-border bg-app-surface-subtle" />
+        <div
+          key={index}
+          aria-hidden="true"
+          className="flex min-h-48 animate-pulse flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm"
+        >
+          <span className="h-4 w-24 rounded bg-neutral-200" />
+          <span className="h-6 w-2/3 rounded bg-neutral-200" />
+          <span className="h-4 w-full rounded bg-neutral-100" />
+          <span className="mt-auto h-8 w-32 rounded bg-neutral-200" />
+        </div>
       ))}
       <span className="sr-only">{t('loading')}</span>
     </div>

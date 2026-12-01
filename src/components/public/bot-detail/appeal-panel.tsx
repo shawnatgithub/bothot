@@ -121,7 +121,7 @@ export function AppealPanel({
               <li key={appeal.id} className="rounded border border-neutral-200 p-3 text-sm">
                 <p className="font-medium">{t(`detail.appeals.${appeal.status}`)}</p>
                 <p className="mt-1 whitespace-pre-wrap">{appeal.resolution}</p>
-                <p className="mt-1 text-neutral-500">
+                <p className="mt-1 text-neutral-600">
                   {t('detail.appeals.resolvedAt')}:{' '}
                   <time dateTime={appeal.resolvedAt}>{formatUtcDate(appeal.resolvedAt, locale)}</time>
                 </p>

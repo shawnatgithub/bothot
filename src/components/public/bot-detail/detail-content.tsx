@@ -61,7 +61,7 @@ export function DetailContent({
       )}
 
       <header className="mt-6">
-        <nav aria-label={t('detail.categories')} className="text-sm text-neutral-500">
+        <nav aria-label={t('detail.categories')} className="text-sm text-neutral-600">
           <Link href={`/${locale}/leaderboard`} className="underline">{t('nav.allTime')}</Link>
           {' / '}
           <span className="break-all">{detail.name}</span>

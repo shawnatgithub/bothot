@@ -105,7 +105,7 @@ export default async function MethodologyPage({
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-700">BotHot · Phase 1</p>
         <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{copy.title}</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-neutral-600">{copy.intro}</p>
-        <p className="mt-4 text-sm text-neutral-500">{copy.updated}</p>
+        <p className="mt-4 text-sm text-neutral-600">{copy.updated}</p>
       </header>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
@@ -158,7 +158,7 @@ export default async function MethodologyPage({
                 <tbody>
                   {rules.map((rule) => (
                     <tr key={rule.id} className="border-b border-neutral-200 align-top last:border-0">
-                      <td className="whitespace-nowrap px-4 py-4 font-mono text-xs font-semibold text-neutral-500">{rule.id}</td>
+                      <td className="whitespace-nowrap px-4 py-4 font-mono text-xs font-semibold text-neutral-600">{rule.id}</td>
                       <td className="min-w-48 px-4 py-4 font-medium">{rule.name}</td>
                       <td className="px-4 py-4 leading-6 text-neutral-600">{rule.description}</td>
                     </tr>

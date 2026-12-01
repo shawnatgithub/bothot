@@ -15,7 +15,7 @@ export function ContentPage({ title, description, sections, updated }: {
       <header className="border-b border-neutral-200 pb-8">
         <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
         <p className="mt-4 text-lg leading-8 text-neutral-600">{description}</p>
-        {updated ? <p className="mt-3 text-sm text-neutral-500">{updated}</p> : null}
+        {updated ? <p className="mt-3 text-sm text-neutral-600">{updated}</p> : null}
       </header>
       <div className="mt-2 space-y-8">
         {sections.map((section) => (

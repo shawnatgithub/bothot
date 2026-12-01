@@ -110,7 +110,7 @@ export function BoardControls({
             return (
               <label
                 key={connector.key}
-                className={`inline-flex items-center gap-2 text-sm ${dead ? 'text-app-muted/60' : 'text-app-muted'}`}
+                className="inline-flex items-center gap-2 text-sm text-app-muted"
                 title={dead ? workbench('connectorEmptyReason', { count: 0 }) : undefined}
               >
                 <input
@@ -118,7 +118,7 @@ export function BoardControls({
                   checked={checked}
                   disabled={dead || (!checked && selectedConnectors.length >= 20)}
                   onChange={() => toggleConnector(connector.key)}
-                  className="rounded border-app-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                  className="rounded border-app-border disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
                 />
                 {connector.name}
                 <span className="text-[11px] text-app-muted">{connector.count}</span>

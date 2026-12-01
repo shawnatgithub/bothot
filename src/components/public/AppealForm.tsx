@@ -73,17 +73,17 @@ function AppealDetails({
   return (
     <dl className="mt-4 grid gap-3 sm:grid-cols-3">
       <div>
-        <dt className="text-sm text-neutral-500">{t('t11.appeal.appealId')}</dt>
+        <dt className="text-sm text-neutral-600">{t('t11.appeal.appealId')}</dt>
         <dd className="mt-1 break-all font-medium">{appeal.id}</dd>
       </div>
       <div>
-        <dt className="text-sm text-neutral-500">{t('t11.appeal.openedAt')}</dt>
+        <dt className="text-sm text-neutral-600">{t('t11.appeal.openedAt')}</dt>
         <dd className="mt-1">
           <time dateTime={appeal.openedAt}>{formatAppealDate(appeal.openedAt, locale)}</time>
         </dd>
       </div>
       <div>
-        <dt className="text-sm text-neutral-500">{t('t11.appeal.dueAt')}</dt>
+        <dt className="text-sm text-neutral-600">{t('t11.appeal.dueAt')}</dt>
         <dd className="mt-1">
           <time dateTime={appeal.dueAt}>{formatAppealDate(appeal.dueAt, locale)}</time>
         </dd>

@@ -46,7 +46,7 @@ export function BotCard({
           <span className="text-xs text-red-700">{t('rankDown', { count: Math.abs(item.rankDelta7d) })}</span>
         )}
         {item.rank !== null && item.rankDelta7d === 0 && (
-          <span className="text-xs text-neutral-500">{t('rankSame')}</span>
+          <span className="text-xs text-neutral-600">{t('rankSame')}</span>
         )}
         {item.isNew && <span className="text-xs font-bold text-blue-700">{t('new')}</span>}
         <RiskBadge level={item.safetyLevel} />
@@ -55,7 +55,7 @@ export function BotCard({
       <h3 className="mt-3 min-w-0 max-w-full text-lg font-bold text-neutral-900 [overflow-wrap:anywhere]">{item.name}</h3>
       <p className="mt-1 min-w-0 max-w-full text-sm leading-6 text-neutral-700 [overflow-wrap:anywhere]">{item.summary}</p>
       {item.isSummaryMachineTranslated && (
-        <span className="mt-1 inline-block text-xs text-neutral-500">{t('machineTranslated')}</span>
+        <span className="mt-1 inline-block text-xs text-neutral-600">{t('machineTranslated')}</span>
       )}
 
       <div className="mt-3 flex min-w-0 max-w-full flex-wrap gap-2 text-xs text-neutral-600">

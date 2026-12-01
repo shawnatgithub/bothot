@@ -18,7 +18,7 @@ export function CitationList({
         {t('detail.citations.summary', { github: citations.githubCount, x: citations.xCount })}
       </p>
       {citations.xDataCutoffDate && (
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm text-neutral-600">
           {t('detail.citations.cutoff', { date: formatUtcDate(citations.xDataCutoffDate, locale) })}
         </p>
       )}
@@ -43,7 +43,7 @@ export function CitationList({
                 ) : (
                   <span className="break-all">{label} · {t('detail.citations.invalidUrl')}</span>
                 )}
-                <time dateTime={citation.citedAt} className="text-neutral-500">
+                <time dateTime={citation.citedAt} className="text-neutral-600">
                   {formatUtcDate(citation.citedAt, locale)}
                 </time>
                 {citation.isManual && (

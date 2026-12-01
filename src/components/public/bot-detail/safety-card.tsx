@@ -68,11 +68,11 @@ export function SafetyCard({
 
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-neutral-500">{t('detail.safety.auditMode')}</dt>
+          <dt className="text-neutral-600">{t('detail.safety.auditMode')}</dt>
           <dd>{t(`detail.safety.${safetyCard.auditMode}`)}</dd>
         </div>
         <div>
-          <dt className="text-neutral-500">{t('detail.safety.scannedAt')}</dt>
+          <dt className="text-neutral-600">{t('detail.safety.scannedAt')}</dt>
           <dd>
             <time dateTime={safetyCard.scannedAt}>{formatUtcDate(safetyCard.scannedAt, locale)}</time>
           </dd>
