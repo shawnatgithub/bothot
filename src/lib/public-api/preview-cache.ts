@@ -34,7 +34,7 @@ function sanitize(value: LeaderboardResponseDTO): LeaderboardResponseDTO {
     items.map((item) => {
       const clone = { ...item } as Record<string, unknown>;
       delete clone.raw_storage_key;
-      return clone as LeaderboardItemDTO;
+      return clone as unknown as LeaderboardItemDTO;
     });
 
   return {
