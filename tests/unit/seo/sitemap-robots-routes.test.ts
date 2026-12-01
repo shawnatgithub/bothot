@@ -36,7 +36,7 @@ describe('root sitemap and robots', () => {
     expect(sitemapBoundary.getPublicSitemapSlugs).not.toHaveBeenCalled();
 
     releaseRequest();
-    await expect(result).resolves.toHaveLength(20);
+    await expect(result).resolves.toHaveLength(22);
   });
 
   it('blocks the account center without prefix-blocking methodology', () => {
@@ -64,7 +64,18 @@ describe('root sitemap and robots', () => {
     sitemapBoundary.getPublicSitemapSlugs.mockResolvedValue(['example-bot']);
 
     const entries = await sitemap();
-    expect(entries).toHaveLength(22);
+    expect(entries).toHaveLength(24);
+    expect(entries).toContainEqual(expect.objectContaining({
+      url: 'https://bothot.test/en/news',
+      changeFrequency: 'daily',
+      alternates: {
+        languages: {
+          en: 'https://bothot.test/en/news',
+          'zh-Hans': 'https://bothot.test/zh/news',
+          'x-default': 'https://bothot.test/en/news',
+        },
+      },
+    }));
     expect(entries).toContainEqual(expect.objectContaining({
       url: 'https://bothot.test/en/',
       alternates: {

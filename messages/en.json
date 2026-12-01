@@ -33,7 +33,9 @@
     "allTime": "All Bots",
     "new": "New",
     "trending": "Trending",
+    "news": "Newsroom",
     "methodology": "Audit methodology",
+    "searchLabel": "Search bots",
     "searchLabel": "Search bots",
     "searchPlaceholder": "Search bots, authors, connectors",
     "searchSubmit": "Search",
@@ -99,6 +101,7 @@
     "newsStale": "Live collection is delayed. Showing cached stories refreshed {date}.",
     "newsSourceSummary": "English source summary · not a Chinese translation",
     "newsReadArticle": "Read article",
+    "newsAll": "All official-source news",
     "retry": "Retry",
     "staleNote": "Showing the last available snapshot, updated {date}."
   },
@@ -343,6 +346,18 @@
     "submit": "Submit a Bot",
     "browseSquare": "Browse Bot Square",
     "viewLeaderboard": "View Leaderboard"
+  },
+  "news": {
+    "metaTitle": "Official-source news | BotHot",
+    "metaDescription": "Summaries of Grok, Agents and automation reports from official RSS feeds and vendor blogs.",
+    "eyebrow": "Newsroom",
+    "title": "Official-source news",
+    "lede": "We index announcements from official feeds only, keep summaries in the source language, and link straight back to the publisher.",
+    "stale": "Last refresh {date}. Newer entries may be missing.",
+    "empty": "No relevant official-source news is available yet.",
+    "unavailable": "Official-source news is temporarily unavailable.",
+    "sourceSummary": "Summary in the source language",
+    "disclaimer": "BotHot is independent from xAI. Summaries are informational and are not a safety guarantee."
   },
   "footer": {
     "disclaimer": "BotHot is an independent third-party website and is not affiliated with, endorsed by, or authorized by SpaceXSI, xAI, or X. Grok and related names and marks belong to their respective owners. BotHot audits only review the configuration shown on a Bot's public page and cannot inspect custom code, MCP servers, or private skills. Audit results do not represent a Bot's actual runtime behavior and are not a safety guarantee. Please review the permissions on the official page before installing.",

@@ -30,7 +30,7 @@ import { SiteNavbar } from '@/components/public/site-navbar';
 import { isActivePath } from '@/components/public/site-header';
 
 const PRIMARY_KEYS = ['home', 'leaderboard', 'myBots', 'botSquare', 'profile'];
-const SECONDARY_KEYS = ['new', 'trending', 'methodology'];
+const SECONDARY_KEYS = ['new', 'trending', 'news', 'methodology'];
 
 describe('SiteNavbar canvas bar', () => {
   it('exposes every primary and discover entry without a left rail', () => {

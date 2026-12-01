@@ -33,6 +33,7 @@
     "allTime": "总榜",
     "new": "新上榜",
     "trending": "本周飙升",
+    "news": "最新动态",
     "methodology": "审计方法论",
     "searchLabel": "搜索 Bot",
     "searchPlaceholder": "搜索 Bot、作者或连接器",
@@ -99,6 +100,7 @@
     "newsStale": "实时采集有所延迟。当前展示 {date} 刷新的缓存报道。",
     "newsSourceSummary": "英文来源摘要（非中文翻译）",
     "newsReadArticle": "阅读原文",
+    "newsAll": "全部官方来源动态",
     "retry": "重试",
     "staleNote": "当前展示最近一次可用快照，数据延迟至 {date}。"
   },
@@ -343,6 +345,18 @@
     "submit": "投稿 Bot",
     "browseSquare": "浏览 Bot 广场",
     "viewLeaderboard": "查看排行榜"
+  },
+  "news": {
+    "metaTitle": "官方来源动态 | BotHot",
+    "metaDescription": "仅索引官方 RSS 与厂商博客的 Grok、Agents 与自动化更新摘要。",
+    "eyebrow": "动态中心",
+    "title": "官方来源动态",
+    "lede": "我们只索引官方来源，摘要保留原文语言，并直接回链到发布方。",
+    "stale": "最近一次更新于 {date}，可能缺少更新的条目。",
+    "empty": "暂无相关的官方来源动态。",
+    "unavailable": "官方来源动态暂时不可用。",
+    "sourceSummary": "摘要保留原文语言",
+    "disclaimer": "BotHot 与 xAI 无隶属关系。摘要仅供信息参考，不构成任何安全保证。"
   },
   "footer": {
     "disclaimer": "BotHot 是独立的第三方网站，与 SpaceXSI、xAI 及 X 均无关联，也未获得其认可或授权。Grok 及相关名称和商标归其各自权利人所有。BotHot 审计只检查 Bot 公开页面展示的配置，无法检查自定义代码、MCP 服务和私有 skills；审计结果不代表 Bot 的实际运行行为，也不构成任何安全保证。安装前请在官方页面核对授权范围。",

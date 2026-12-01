@@ -82,6 +82,13 @@ describe('home dashboard resilience states', () => {
     expect(markup).not.toContain('staleNote');
   });
 
+  it('links the newsroom from the news block', async () => {
+    const markup = await render();
+
+    expect(markup).toContain('href="/news"');
+    expect(markup).toContain('data-preview="news"');
+  });
+
   it('discloses the delayed date while still rendering the fallback rows', async () => {
     const markup = await render({
       allTime: boardDto({ ...allTime, updatedAtUtc: '2026-11-30T00:05:00.000Z' }),

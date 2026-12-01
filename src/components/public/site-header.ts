@@ -9,6 +9,7 @@ export const PRIMARY_NAV_ITEMS = [
 export const SECONDARY_NAV_ITEMS = [
   { key: 'new', href: '/new' },
   { key: 'trending', href: '/trending' },
+  { key: 'news', href: '/news' },
   { key: 'methodology', href: '/methodology' },
 ] as const;
 

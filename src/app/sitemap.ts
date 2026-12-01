@@ -10,6 +10,7 @@ const STATIC_PATHS = [
   '/leaderboard',
   '/new',
   '/trending',
+  '/news',
   '/square',
   '/methodology',
   '/privacy',
@@ -32,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const en = new URL(languages.en, `${origin}/`).toString();
     const zh = new URL(languages['zh-Hans'], `${origin}/`).toString();
     const absoluteLanguages = { en, 'zh-Hans': zh, 'x-default': en };
-    const changeFrequency = path === '/' || path === '/leaderboard' || path === '/new' || path === '/trending' || path === '/square' || path.startsWith('/bots/')
+    const changeFrequency = ['/', '/leaderboard', '/new', '/trending', '/news', '/square'].includes(path) || path.startsWith('/bots/')
       ? 'daily' as const
       : 'monthly' as const;
 
