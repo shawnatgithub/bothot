@@ -8,6 +8,7 @@ type MockLinkProps = { href: string; children?: ReactNode } & Record<string, unk
 
 vi.mock('@/i18n/navigation', () => ({
   usePathname: () => pathname,
+  useRouter: () => ({ push: vi.fn(), refresh: () => undefined }),
   Link: ({ href, children, ...rest }: MockLinkProps) =>
     createElement('a', { ...rest, href: String(href) }, children),
 }));
@@ -44,13 +45,13 @@ describe('SiteNavbar canvas bar', () => {
     expect(markup).toContain('max-w-[var(--app-content-width)]');
   });
 
-  it('marks the active entry and keeps one search form per bar', () => {
+  it('marks the active entry and keeps one palette trigger per bar', () => {
     pathname = '/leaderboard';
     const markup = renderToStaticMarkup(createElement(SiteNavbar));
 
     expect(markup).toContain('aria-current="page"');
-    expect(markup.match(/role="search"/g)).toHaveLength(1);
-    expect(markup).toContain('action="/en/leaderboard"');
+    expect(markup.match(/aria-keyshortcuts="Meta\+K Control\+K"/g)).toHaveLength(1);
+    expect(markup).not.toContain('<form');
     expect(markup).toContain('aria-controls="mobile-navigation"');
   });
 });

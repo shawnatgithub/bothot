@@ -159,17 +159,19 @@ test.describe('public navigation', () => {
     );
   });
 
-  test('submits global search to the localized leaderboard with the q contract', async ({ page }) => {
+  test('submits command palette search to the localized leaderboard with the q contract', async ({ page }) => {
+    await page.route('**/api/v1/leaderboard*', (route) => route.fulfill({ json: { items: [] } }));
     await page.route('**/zh/leaderboard?q=github', (route) => route.fulfill({
       contentType: 'text/html',
       body: '<!doctype html><html lang="zh"><body>search destination</body></html>',
     }));
     await page.goto('/zh/');
 
-    const search = page.getByRole('banner').getByRole('searchbox', { name: '搜索 Bot' });
+    await page.getByRole('button', { name: '打开搜索' }).click();
+    const search = page.getByRole('combobox', { name: '搜索 BotHot' });
     await expect(search).toHaveAttribute('maxlength', '100');
     await search.fill('github');
-    await page.getByRole('button', { name: '搜索', exact: true }).click();
+    await search.press('Enter');
 
     await page.waitForURL('**/zh/leaderboard?q=github');
     await expect(page.getByText('search destination')).toBeVisible();

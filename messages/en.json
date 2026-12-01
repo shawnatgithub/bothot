@@ -37,9 +37,6 @@
     "methodology": "Audit methodology",
     "submit": "Submit a Bot",
     "loginHint": "Sign in to open this page",
-    "searchLabel": "Search bots",
-    "searchPlaceholder": "Search bots, authors, connectors",
-    "searchSubmit": "Search",
     "login": "Sign in",
     "account": "Account",
     "language": "Language",
@@ -359,6 +356,17 @@
     "unavailable": "Official-source news is temporarily unavailable.",
     "sourceSummary": "Summary in the source language",
     "disclaimer": "BotHot is independent from xAI. Summaries are informational and are not a safety guarantee."
+  },
+  "search": {
+    "label": "Search BotHot",
+    "open": "Open search",
+    "placeholder": "Search bots",
+    "results": "Suggestions",
+    "searching": "Searching…",
+    "noResults": "No matching bots or pages.",
+    "bot": "Bot",
+    "page": "Page",
+    "hint": "↑↓ to navigate, Enter to open, Esc to close"
   },
   "footer": {
     "disclaimer": "BotHot is an independent third-party website and is not affiliated with, endorsed by, or authorized by SpaceXSI, xAI, or X. Grok and related names and marks belong to their respective owners. BotHot audits only review the configuration shown on a Bot's public page and cannot inspect custom code, MCP servers, or private skills. Audit results do not represent a Bot's actual runtime behavior and are not a safety guarantee. Please review the permissions on the official page before installing.",

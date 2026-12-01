@@ -37,9 +37,6 @@
     "methodology": "审计方法论",
     "submit": "提交 Bot",
     "loginHint": "登录后可打开此页面",
-    "searchLabel": "搜索 Bot",
-    "searchPlaceholder": "搜索 Bot、作者或连接器",
-    "searchSubmit": "搜索",
     "login": "登录",
     "account": "个人账户",
     "language": "语言",
@@ -359,6 +356,17 @@
     "unavailable": "官方来源动态暂时不可用。",
     "sourceSummary": "摘要保留原文语言",
     "disclaimer": "BotHot 与 xAI 无隶属关系。摘要仅供信息参考，不构成任何安全保证。"
+  },
+  "search": {
+    "label": "搜索 BotHot",
+    "open": "打开搜索",
+    "placeholder": "搜索 Bot",
+    "results": "候选结果",
+    "searching": "搜索中…",
+    "noResults": "没有匹配的 Bot 或页面。",
+    "bot": "Bot",
+    "page": "页面",
+    "hint": "↑↓ 选择，Enter 打开，Esc 关闭"
   },
   "footer": {
     "disclaimer": "BotHot 是独立的第三方网站，与 SpaceXSI、xAI 及 X 均无关联，也未获得其认可或授权。Grok 及相关名称和商标归其各自权利人所有。BotHot 审计只检查 Bot 公开页面展示的配置，无法检查自定义代码、MCP 服务和私有 skills；审计结果不代表 Bot 的实际运行行为，也不构成任何安全保证。安装前请在官方页面核对授权范围。",

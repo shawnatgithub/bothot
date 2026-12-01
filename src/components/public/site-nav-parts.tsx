@@ -14,6 +14,7 @@ import {
   type NavItem,
 } from './site-header';
 import { LanguageSwitch } from './language-switch';
+import { SearchEntry } from './search-entry';
 import { useLoginDialog } from './login-dialog-provider';
 
 const NAV_LINK_CLASS =
@@ -60,20 +61,6 @@ function AccountIcon() {
     >
       <circle cx="12" cy="8" r="3.5" />
       <path d="M5.5 20c.7-4 3-6 6.5-6s5.8 2 6.5 6" />
-    </svg>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      className="size-[1.125rem] fill-none stroke-current"
-    >
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m16 16 4 4" />
     </svg>
   );
 }
@@ -151,47 +138,6 @@ function AccountControl({ showLabel }: { showLabel: boolean }) {
       <AccountIcon />
       <span className={labelClass}>{t('login')}</span>
     </button>
-  );
-}
-
-function GlobalSearchForm({ compact }: { compact?: boolean }) {
-  const locale = useLocale();
-  const t = useTranslations('nav');
-
-  return (
-    <form
-      action={`/${locale}/leaderboard`}
-      method="get"
-      role="search"
-      aria-label={t('searchLabel')}
-      className={
-        compact
-          ? 'hidden w-56 shrink-0 md:block xl:w-64'
-          : 'order-last min-w-0 flex-1 basis-full lg:order-1 lg:max-w-xl'
-      }
-    >
-      <div className="flex min-w-0 rounded-app border border-app-border bg-app-surface focus-within:border-app-accent">
-        <label htmlFor={compact ? 'canvas-search' : 'global-search'} className="sr-only">
-          {t('searchLabel')}
-        </label>
-        <input
-          id={compact ? 'canvas-search' : 'global-search'}
-          name="q"
-          type="search"
-          maxLength={100}
-          placeholder={t('searchPlaceholder')}
-          className="h-11 min-w-0 flex-1 rounded-l-app bg-transparent px-3 text-sm text-app-ink placeholder:text-app-muted"
-        />
-        <button
-          type="submit"
-          aria-label={t('searchSubmit')}
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-r-app bg-app-ink px-3 text-sm font-semibold text-app-surface transition-colors hover:bg-brand-700"
-        >
-          <SearchIcon />
-          {compact ? null : <span className="hidden sm:inline">{t('searchSubmit')}</span>}
-        </button>
-      </div>
-    </form>
   );
 }
 
@@ -399,6 +345,7 @@ export function SiteBar({ canvas = false, nav }: { canvas?: boolean; nav?: React
   return (
     <div className="relative z-30 border-b border-app-border bg-app-surface/95 backdrop-blur">
       <div
+        data-site-bar
         className={
           canvas
             ? 'mx-auto flex min-h-16 w-full max-w-[var(--app-content-width)] items-center gap-x-3 px-4 py-3 sm:px-6 lg:gap-4'
@@ -414,13 +361,11 @@ export function SiteBar({ canvas = false, nav }: { canvas?: boolean; nav?: React
         {canvas ? <DiscoverMenu /> : null}
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          {canvas ? <GlobalSearchForm compact /> : null}
+          <SearchEntry />
           <LanguageSwitch />
           <AccountControl showLabel={false} />
           <MobileNav />
         </div>
-
-        {canvas ? null : <GlobalSearchForm />}
       </div>
     </div>
   );

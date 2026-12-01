@@ -150,7 +150,7 @@ test('renders clean bilingual boards with canonical metadata and no anonymous bo
   await page.goto('/en/leaderboard');
   await expect(page.getByRole('heading', { level: 1, name: 'All Bots' })).toBeVisible();
   await expect(page.getByRole('main')).toHaveCount(1);
-  const utilityBar = page.getByRole('search').locator('..');
+  const utilityBar = page.locator('[data-site-bar]');
   const utilityHeight = await utilityBar.evaluate((element) => element.getBoundingClientRect().height);
   await expect(
     page.getByRole('navigation', { name: 'Leaderboard boards' }).locator('..').locator('..'),
@@ -173,16 +173,24 @@ test('renders clean bilingual boards with canonical metadata and no anonymous bo
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${baseURL}/zh/trending`);
 });
 
-test('routes the global header search to the localized leaderboard with q', async ({ page }) => {
+test('routes the slash command palette to the localized leaderboard with q', async ({ page }) => {
+  await page.route('**/api/v1/leaderboard*', (route) => route.fulfill({ json: { items: [] } }));
   await page.route('**/en/leaderboard?q=gmail', (route) => route.fulfill({
     contentType: 'text/html',
     body: '<!doctype html><html lang="en"><body>leaderboard search destination</body></html>',
   }));
 
   await page.goto('/en');
-  const globalSearch = page.getByRole('banner').getByPlaceholder('Search bots, authors, connectors');
-  await globalSearch.fill('gmail');
-  await globalSearch.press('Enter');
+  const paletteInput = page.getByRole('combobox', { name: 'Search BotHot' });
+  await expect(async () => {
+    await page.keyboard.press('/');
+    await expect(paletteInput).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
+  await expect(paletteInput).toHaveAttribute('maxlength', '100');
+  await paletteInput.press('ArrowDown');
+  await expect(page.getByRole('option').nth(1)).toHaveAttribute('aria-selected', 'true');
+  await paletteInput.fill('gmail');
+  await paletteInput.press('Enter');
 
   await page.waitForURL('**/en/leaderboard?q=gmail');
   await expect(page.getByText('leaderboard search destination')).toBeVisible();
