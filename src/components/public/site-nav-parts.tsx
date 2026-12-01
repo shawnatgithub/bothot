@@ -8,6 +8,8 @@ import {
   PRIMARY_NAV_ITEMS,
   SECONDARY_NAV_ITEMS,
   isActivePath,
+  loginCallbackPath,
+  needsLoginPrompt,
   normalizePathname,
   type NavItem,
 } from './site-header';
@@ -205,16 +207,36 @@ function NavEntry({
   inline?: boolean;
 }) {
   const t = useTranslations('nav');
+  const locale = useLocale();
+  const { status } = useSession();
+  const { openLogin } = useLoginDialog();
   const active = isActivePath(currentPath, item.href);
+  const classes = `${inline ? NAV_INLINE_CLASS : NAV_LINK_CLASS} ${
+    active ? NAV_ACTIVE_CLASS : NAV_IDLE_CLASS
+  }`;
+
+  if (needsLoginPrompt(item, status)) {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          onNavigate?.();
+          openLogin(loginCallbackPath(locale, item.href));
+        }}
+        title={t('loginHint')}
+        className={`${classes} text-left`}
+      >
+        {t(item.key)}
+      </button>
+    );
+  }
 
   return (
     <Link
       href={item.href}
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
-      className={`${inline ? NAV_INLINE_CLASS : NAV_LINK_CLASS} ${
-        active ? NAV_ACTIVE_CLASS : NAV_IDLE_CLASS
-      }`}
+      className={classes}
     >
       {t(item.key)}
     </Link>
