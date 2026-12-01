@@ -80,9 +80,8 @@ describe('readPreviewCache', () => {
     await expect(readPreviewCache('k')).resolves.toBeNull();
   });
 
-  it('rejects a value that is missing its collapsed red array', async () => {
-    const { collapsedRedItems: _omitted, ...withoutRed } = snapshot();
-    redis.get.mockResolvedValue(withoutRed);
+  it('rejects a cached value whose collapsed red list is not an array', async () => {
+    redis.get.mockResolvedValue({ ...snapshot(), collapsedRedItems: null });
     await expect(readPreviewCache('k')).resolves.toBeNull();
   });
 
