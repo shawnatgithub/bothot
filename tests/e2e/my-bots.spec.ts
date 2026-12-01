@@ -610,8 +610,12 @@ test('preserves Me, Profile, Home, Leaderboard, BotSquare, and shared navigation
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-  await expect(nav.getByRole('link', { name: 'My Bots', exact: true })).toHaveAttribute('href', '/en/my-bots');
-  await expect(nav.getByRole('link', { name: 'Profile', exact: true })).toHaveAttribute('href', '/en/profile');
+  for (const name of ['My Bots', 'Profile']) {
+    await expect(nav.getByRole('button', { name, exact: true })).toHaveAttribute(
+      'title',
+      'Sign in to open this page',
+    );
+  }
   await page.goto('/en/profile');
-  await expect(nav.getByRole('link', { name: 'Profile', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('button', { name: 'Profile', exact: true })).toBeVisible();
 });

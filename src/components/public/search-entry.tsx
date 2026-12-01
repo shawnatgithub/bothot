@@ -49,10 +49,11 @@ export function SearchEntry({ variant = 'navbar' }: { variant?: 'navbar' | 'side
         aria-haspopup="dialog"
         aria-expanded={open}
         className={`${
-          variant === 'navbar' ? 'w-56 xl:w-64' : 'w-full'
-        } flex min-h-11 shrink-0 items-center justify-between gap-3 rounded-app border border-app-border bg-app-surface px-3 text-sm text-app-muted transition-colors hover:border-app-accent hover:bg-app-surface-subtle`}
+          variant === 'navbar' ? 'w-11 justify-center px-0 sm:w-56 sm:justify-between sm:px-3 xl:w-64' : 'w-full'
+        } flex min-h-11 shrink-0 items-center gap-3 rounded-app border border-app-border bg-app-surface text-sm text-app-muted transition-colors hover:border-app-accent hover:bg-app-surface-subtle`}
       >
-        <span className="truncate">{t('placeholder')}</span>
+        <SearchIcon />
+        <span className="hidden min-w-0 truncate sm:inline">{t('placeholder')}</span>
         <span className="hidden shrink-0 items-center gap-1 sm:flex">
           <kbd className="rounded border border-app-border px-1.5 py-0.5 font-mono text-[0.6875rem]">
             {toggleShortcut}
@@ -62,6 +63,20 @@ export function SearchEntry({ variant = 'navbar' }: { variant?: 'navbar' | 'side
       </button>
       {open ? <CommandPalette onClose={() => setOpen(false)} locale={locale} /> : null}
     </>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      focusable="false"
+      className="size-4 shrink-0 fill-none stroke-current sm:hidden"
+    >
+      <circle cx="9" cy="9" r="5.5" />
+      <path d="m13.5 13.5 3 3" strokeLinecap="round" />
+    </svg>
   );
 }
 

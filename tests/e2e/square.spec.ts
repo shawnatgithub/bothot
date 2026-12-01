@@ -381,7 +381,11 @@ test('preserves the shared shell and public Home, Leaderboard, and Profile navig
   await expect(page).toHaveURL(/\/en\/leaderboard$/);
   await expect(page.getByRole('heading', { level: 1, name: 'All Bots', exact: true })).toBeVisible();
 
-  await page.getByRole('link', { name: 'Profile', exact: true }).first().click();
+  // 未登录时 Profile 是登录入口而非链接，路由本身仍可直达。
+  await expect(
+    page.getByRole('button', { name: 'Profile', exact: true }).first(),
+  ).toHaveAttribute('title', 'Sign in to open this page');
+  await page.goto('/en/profile');
   await expect(page).toHaveURL(/\/en\/profile$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 

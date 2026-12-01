@@ -55,11 +55,6 @@ export function SiteFooter() {
           </ul>
           <ul className="min-w-0 space-y-1">
             <li className={FOOTER_HEADING_CLASS}>{t('legalNav')}</li>
-            <li>
-              <Link href="/methodology" className={FOOTER_LINK_CLASS}>
-                {t('methodology')}
-              </Link>
-            </li>
             {LEGAL_LINKS.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={FOOTER_LINK_CLASS}>

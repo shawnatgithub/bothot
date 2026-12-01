@@ -175,10 +175,6 @@ test('renders clean bilingual boards with canonical metadata and no anonymous bo
 
 test('routes the slash command palette to the localized leaderboard with q', async ({ page }) => {
   await page.route('**/api/v1/leaderboard*', (route) => route.fulfill({ json: { items: [] } }));
-  await page.route('**/en/leaderboard?q=gmail', (route) => route.fulfill({
-    contentType: 'text/html',
-    body: '<!doctype html><html lang="en"><body>leaderboard search destination</body></html>',
-  }));
 
   await page.goto('/en');
   const paletteInput = page.getByRole('combobox', { name: 'Search BotHot' });
@@ -193,7 +189,7 @@ test('routes the slash command palette to the localized leaderboard with q', asy
   await paletteInput.press('Enter');
 
   await page.waitForURL('**/en/leaderboard?q=gmail');
-  await expect(page.getByText('leaderboard search destination')).toBeVisible();
+  await expect(page.locator('#board-search')).toHaveValue('gmail');
 });
 
 test('marks filtered and paged entries noindex while keeping the clean canonical', async ({ page, baseURL }) => {

@@ -1,6 +1,29 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
 const LOCAL_ORIGIN = 'http://127.0.0.1:3000';
+
+/** 会话状态决定是否渲染登录入口，需要登录态的用例显式覆盖 beforeEach 的空会话。 */
+async function mockAuthenticatedSession(context: BrowserContext) {
+  await context.route('**/api/auth/session', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        expires: '2099-01-01T00:00:00.000Z',
+        user: {
+          id: '123e4567-e89b-42d3-a456-426614174000',
+          sessionId: '123e4567-e89b-42d3-a456-426614174001',
+          role: 'user',
+          authProvider: 'github',
+          github2fa: false,
+          github2faCheckedAt: null,
+          name: 'E2E User',
+          image: null,
+        },
+      }),
+    }),
+  );
+}
 
 test.beforeEach(async ({ context }) => {
   await context.route('**/*', async (route) => {
@@ -64,40 +87,45 @@ test.describe('public navigation', () => {
       /^\/en\/?$/,
     );
     const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
-    await expect(primaryNavigation.locator('..')).toHaveCSS('width', '248px');
+    await expect(page.locator('[data-site-bar]')).toHaveCSS('max-width', '1280px');
     const primaryLinks = [
       ['Home', '/en'],
       ['Leaderboard', '/en/leaderboard'],
-      ['My Bots', '/en/my-bots'],
       ['Bot Square', '/en/square'],
-      ['Profile', '/en/profile'],
     ] as const;
     for (const [name, href] of primaryLinks) {
       await expect(primaryNavigation.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+    }
+    for (const name of ['My Bots', 'Profile']) {
+      const entry = primaryNavigation.getByRole('button', { name, exact: true });
+      await expect(entry).toHaveCount(1);
+      await expect(entry).toHaveAttribute('title', 'Sign in to open this page');
     }
     await expect(primaryNavigation.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute(
       'aria-current',
       'page',
     );
 
-    const secondaryNavigation = page.getByRole('navigation', { name: 'Discover' });
-    await expect(secondaryNavigation.getByRole('link', { name: 'New', exact: true })).toHaveAttribute(
-      'href',
-      '/en/new',
-    );
-    await expect(secondaryNavigation.getByRole('link', { name: 'Trending', exact: true })).toHaveAttribute(
-      'href',
-      '/en/trending',
-    );
-    await expect(secondaryNavigation.getByRole('link', { name: 'Audit Methodology' })).toHaveAttribute(
-      'href',
-      '/en/methodology',
-    );
+    const discoverToggle = page.getByRole('banner').locator('summary');
+    await expect(discoverToggle).toHaveText('Discover');
+    await discoverToggle.click();
+    const discoverNav = page.getByRole('banner').getByRole('navigation', { name: 'Discover' });
+    for (const [name, href] of [
+      ['New', '/en/new'],
+      ['Trending', '/en/trending'],
+      ['Newsroom', '/en/news'],
+      ['Audit methodology', '/en/methodology'],
+    ] as const) {
+      await expect(discoverNav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+    }
 
     const footer = page.getByRole('contentinfo');
     await expect(footer).toContainText('BotHot is an independent third-party website');
     await expect(footer).toContainText('not a safety guarantee');
-    await expect(footer.getByRole('link', { name: 'Audit Methodology' })).toHaveAttribute(
+    const footerDiscover = footer.getByRole('navigation', { name: 'Discover' });
+    await expect(footerDiscover.getByRole('link', { name: 'Newsroom' })).toHaveAttribute('href', '/en/news');
+    await expect(footer.getByRole('link', { name: 'Submit a Bot' })).toHaveAttribute('href', '/en/submit');
+    await expect(footerDiscover.getByRole('link', { name: 'Audit methodology', exact: true })).toHaveAttribute(
       'href',
       '/en/methodology',
     );
@@ -131,7 +159,8 @@ test.describe('public navigation', () => {
     expect(page.url()).not.toContain('example.test');
   });
 
-  test('marks Profile current on the existing account route without making Home current', async ({ page }) => {
+  test('marks Profile current on the existing account route without making Home current', async ({ context, page }) => {
+    await mockAuthenticatedSession(context);
     await page.goto('/en/me');
 
     const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
@@ -145,7 +174,8 @@ test.describe('public navigation', () => {
     );
   });
 
-  test('marks Profile current on the canonical account route', async ({ page }) => {
+  test('marks Profile current on the canonical account route', async ({ context, page }) => {
+    await mockAuthenticatedSession(context);
     await page.goto('/en/profile');
 
     const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
@@ -159,12 +189,23 @@ test.describe('public navigation', () => {
     );
   });
 
+  test('prompts the login dialog from session-only entries without leaving the page', async ({ page }) => {
+    await mockProviders(page, ['github']);
+    await page.goto('/en/leaderboard');
+    const originalUrl = page.url();
+
+    const myBotsEntry = page.getByRole('button', { name: 'My Bots', exact: true }).first();
+    await expect(myBotsEntry).toHaveAttribute('title', 'Sign in to open this page');
+    await myBotsEntry.click();
+
+    const dialog = page.getByRole('dialog', { name: 'Sign in to BotHot' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Continue with GitHub' })).toBeVisible();
+    await expect(page).toHaveURL(originalUrl);
+  });
+
   test('submits command palette search to the localized leaderboard with the q contract', async ({ page }) => {
     await page.route('**/api/v1/leaderboard*', (route) => route.fulfill({ json: { items: [] } }));
-    await page.route('**/zh/leaderboard?q=github', (route) => route.fulfill({
-      contentType: 'text/html',
-      body: '<!doctype html><html lang="zh"><body>search destination</body></html>',
-    }));
     await page.goto('/zh/');
 
     await page.getByRole('button', { name: '打开搜索' }).click();
@@ -173,8 +214,9 @@ test.describe('public navigation', () => {
     await search.fill('github');
     await search.press('Enter');
 
+    // 候选面板走 router.push，落地页必须是真实榜单并接住 q 参数。
     await page.waitForURL('**/zh/leaderboard?q=github');
-    await expect(page.getByText('search destination')).toBeVisible();
+    await expect(page.locator('#board-search')).toHaveValue('github');
   });
 });
 
@@ -249,25 +291,7 @@ test.describe('login dialog', () => {
   });
 
   test('hydrates an authenticated session into an account entry', async ({ context, page }) => {
-    await context.route('**/api/auth/session', (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({
-          expires: '2099-01-01T00:00:00.000Z',
-          user: {
-            id: '123e4567-e89b-42d3-a456-426614174000',
-            sessionId: '123e4567-e89b-42d3-a456-426614174001',
-            role: 'user',
-            authProvider: 'github',
-            github2fa: false,
-            github2faCheckedAt: null,
-            name: 'E2E User',
-            image: null,
-          },
-        }),
-      }),
-    );
+    await mockAuthenticatedSession(context);
 
     await page.goto('/en/');
 
@@ -475,12 +499,15 @@ test.describe('keyboard and mobile shell', () => {
     const primaryLinks = [
       ['首页', '/zh'],
       ['排行榜', '/zh/leaderboard'],
-      ['我的 Bot', '/zh/my-bots'],
       ['Bot 广场', '/zh/square'],
-      ['个人资料', '/zh/profile'],
     ] as const;
     for (const [name, href] of primaryLinks) {
       await expect(primaryNavigation.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+    }
+    for (const name of ['我的 Bot', '个人资料']) {
+      const entry = primaryNavigation.getByRole('button', { name, exact: true });
+      await expect(entry).toHaveCount(1);
+      await expect(entry).toHaveAttribute('title', '登录后可打开此页面');
     }
     expect(
       await page.evaluate(
@@ -506,9 +533,11 @@ test.describe('keyboard and mobile shell', () => {
     await page.setViewportSize({ width: 1024, height: 600 });
     await page.goto('/en/');
 
+    await page.getByRole('banner').locator('summary').click();
     const methodology = page
+      .getByRole('banner')
       .getByRole('navigation', { name: 'Discover' })
-      .getByRole('link', { name: 'Audit Methodology' });
+      .getByRole('link', { name: 'Audit methodology' });
     await methodology.scrollIntoViewIfNeeded();
     await expect(methodology).toBeInViewport();
   });

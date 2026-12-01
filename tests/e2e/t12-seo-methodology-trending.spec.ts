@@ -176,7 +176,9 @@ test('closed Trending explains availability and never renders supplied rows', as
   await expect(page.locator('[data-trending-mode="closed"]')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Trending is not open yet', exact: true })).toBeVisible();
   await expect(page.getByText('No Trending rows are available yet. You can submit a Bot for review.', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Submit a Bot', exact: true })).toHaveAttribute('href', '/en/submit');
+  // 页脚产品列也有投稿入口，这里只断言正文里的提示链接。
+  await expect(page.locator('#main-content').getByRole('link', { name: 'Submit a Bot', exact: true }))
+    .toHaveAttribute('href', '/en/submit');
   await expect(page.locator('[data-bot-id]')).toHaveCount(0);
   await expect(page.locator('[data-trending-metric]')).toHaveCount(0);
 });
