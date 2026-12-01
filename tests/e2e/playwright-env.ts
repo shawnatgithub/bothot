@@ -2,6 +2,14 @@ import { validateConnectionString } from './database-url';
 
 export const LOCAL_ORIGIN = 'http://127.0.0.1:3000';
 
+// Defaults to 3000; E2E_PORT only lets a local run avoid a port another
+// worktree already holds. CI always uses the default.
+export const E2E_PORT = Number(process.env.E2E_PORT ?? 3000);
+
+export const e2eOrigin = (port: number = E2E_PORT) => `http://127.0.0.1:${port}`;
+
+export type PlaywrightMode = 'development' | 'production';
+
 const SAFE_INHERITED_KEYS = new Set([
   'ALLUSERSPROFILE',
   'APPDATA',
@@ -34,6 +42,7 @@ const SAFE_INHERITED_KEYS = new Set([
 
 export function buildPlaywrightWebServerEnv(
   inherited: NodeJS.ProcessEnv,
+  mode: PlaywrightMode = 'development',
 ): Record<string, string> {
   const env: Record<string, string> = {};
   for (const [key, value] of Object.entries(inherited)) {
@@ -47,9 +56,9 @@ export function buildPlaywrightWebServerEnv(
   return {
     ...env,
     DATABASE_URL: databaseUrl,
-    NEXT_PUBLIC_SITE_URL: LOCAL_ORIGIN,
+    NEXT_PUBLIC_SITE_URL: e2eOrigin(),
     NEXT_PUBLIC_CONTACT_EMAIL: '',
-    NODE_ENV: 'development',
+    NODE_ENV: mode === 'production' ? 'production' : 'development',
     NEXT_TELEMETRY_DISABLED: '1',
     AUTH_SECRET: 't10-e2e-only-synthetic-auth-secret-000000000000',
     TRACKING_HASH_SECRET: 't10-e2e-only-synthetic-tracking-secret-0000000',

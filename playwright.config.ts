@@ -1,5 +1,13 @@
 import { defineConfig } from '@playwright/test';
-import { buildPlaywrightWebServerEnv, LOCAL_ORIGIN } from './tests/e2e/playwright-env';
+import {
+  buildPlaywrightWebServerEnv,
+  e2eOrigin,
+  E2E_PORT,
+  type PlaywrightMode,
+} from './tests/e2e/playwright-env';
+
+const mode: PlaywrightMode =
+  process.env.E2E_MODE === 'production' ? 'production' : 'development';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -9,7 +17,7 @@ export default defineConfig({
   retries: 0,
   reporter: 'list',
   use: {
-    baseURL: LOCAL_ORIGIN,
+    baseURL: e2eOrigin(),
     browserName: 'chromium',
     headless: true,
     trace: 'retain-on-failure',
@@ -24,12 +32,15 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm dev',
-    port: 3000,
-    reuseExistingServer: true,
-    timeout: 120_000,
+    command:
+      mode === 'production'
+        ? `pnpm build && pnpm start --port ${E2E_PORT}`
+        : 'pnpm dev',
+    port: E2E_PORT,
+    reuseExistingServer: mode !== 'production',
+    timeout: mode === 'production' ? 300_000 : 120_000,
     stdout: 'ignore',
     stderr: 'pipe',
-    env: buildPlaywrightWebServerEnv(process.env),
+    env: buildPlaywrightWebServerEnv(process.env, mode),
   },
 });
