@@ -25,6 +25,22 @@
 
 ---
 
+## 测试策略修正（对 Task 3/6/9/10/11 生效，先读本节再写测试）
+
+落地前核实了测试基础设施，与本计划初稿的假设不同，据此修正：
+
+- `vitest.config.mts` 是 `environment: 'node'`、`include: ['tests/**/*.test.ts', 'src/**/*.test.ts']`，仓库**没有** `jsdom`/`happy-dom`，也**没有** `@testing-library/react`。`AGENTS.md` §5 与本次「不新增依赖」约束下不安装它们，因此 `.test.tsx` 文件根本不会被 vitest 收集。
+- 组件测试沿用仓库既有写法（见 `tests/unit/home/home-news.test.ts:19`）：`createElement` + `renderToStaticMarkup` + `NextIntlClientProvider`（喂真实 `messages/en.json`、`messages/zh.json`），断言静态 HTML。文件一律 `.test.ts`。
+- 因此本计划中所有 `render(...)`/`fireEvent`/`screen.getByRole` 形式的步骤按如下等价替换：
+  - 「元素存在/属性/文案」→ 静态 markup 字符串与 `role=`、`aria-current=`、`class=` 断言。
+  - 「点击 / 键盘行为」→ 拆成纯函数单元测试（`resolveNavAction`、`paletteHref`、`suggestionUrl`、`filterSuggestions`、`shortcutsFor`、`retryAction` 决策），再用 Playwright E2E 断言真实交互（`page.keyboard.press`、`page.waitForResponse`）。
+  - Task 3 的 Retry 断言改为：markup 含 `<button type="button" data-home-retry>`，E2E 断言点击后发起一次 RSC 重新请求（`waitForResponse` 匹配 `?_rsc=` 或同页导航）。
+  - Task 10 的「未登录点 My Bots 打开对话框」改为：单元测试 `resolveNavAction({ requireSession: true, status: 'unauthenticated' }) === 'login'` + sidebar markup 在该项渲染 `<button` 而非 `<a`，交互本身由 `global-layout.spec.ts` 的既有用例覆盖。
+  - Task 11 的 `fetch` 断言改为单元测试 `suggestionUrl('repo', 'en')` 返回值，真实请求与 ↑↓ 导航由 E2E 覆盖。
+- `tests/unit/shell/*.test.ts` 与 `tests/unit/home/*.test.ts` 保持 node 环境；不要给单个文件加 `@vitest-environment jsdom`。
+
+---
+
 ## File Structure
 
 **新建**
