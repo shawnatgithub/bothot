@@ -97,7 +97,9 @@
     "newsUnavailable": "Official-source news is temporarily unavailable. Bot rankings and categories remain available.",
     "newsStale": "Live collection is delayed. Showing cached stories refreshed {date}.",
     "newsSourceSummary": "English source summary · not a Chinese translation",
-    "newsReadArticle": "Read article"
+    "newsReadArticle": "Read article",
+    "retry": "Retry",
+    "staleNote": "Showing the last available snapshot, updated {date}."
   },
   "workbench": {
     "eyebrow": "Audit snapshot · {date} · revision {revision}",

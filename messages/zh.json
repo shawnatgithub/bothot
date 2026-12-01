@@ -97,7 +97,9 @@
     "newsUnavailable": "官方来源新闻暂时无法加载。Bot 排行榜和分类仍可查看。",
     "newsStale": "实时采集有所延迟。当前展示 {date} 刷新的缓存报道。",
     "newsSourceSummary": "英文来源摘要（非中文翻译）",
-    "newsReadArticle": "阅读原文"
+    "newsReadArticle": "阅读原文",
+    "retry": "重试",
+    "staleNote": "当前展示最近一次可用快照，数据延迟至 {date}。"
   },
   "workbench": {
     "eyebrow": "审计快照 · {date} · 版本 {revision}",
