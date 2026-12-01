@@ -10,6 +10,7 @@ import type {
 } from '@/types/api-contract';
 import { LeaderboardQuerySchema } from '@/types/api-contract';
 import { getSiteUrl, publicMetadata } from '@/components/public/seo-url';
+import { HomeJsonLd } from '@/components/public/structured-data';
 import { HomeDashboard } from '@/components/public/home/home-dashboard';
 import { getPublicFilters } from '@/lib/public-api/filters';
 import { capturePublicApiError } from '@/lib/public-api/http';
@@ -108,17 +109,25 @@ export default async function HomePage({ params }: HomePageProps) {
   ]);
 
   return (
-    <HomeDashboard
-      locale={resolvedLocale}
-      allTime={allTime.data}
-      latest={latest.data}
-      filters={filters.data}
-      news={news.data}
-      allTimeUnavailable={allTime.unavailable}
-      latestUnavailable={latest.unavailable}
-      allTimeStale={allTime.stale}
-      latestStale={latest.stale}
-      filtersUnavailable={filters.unavailable}
-    />
+    <>
+      <HomeJsonLd
+        locale={resolvedLocale}
+        siteUrl={getSiteUrl()}
+        items={allTime.data?.items ?? []}
+        total={allTime.data?.total ?? 0}
+      />
+      <HomeDashboard
+        locale={resolvedLocale}
+        allTime={allTime.data}
+        latest={latest.data}
+        filters={filters.data}
+        news={news.data}
+        allTimeUnavailable={allTime.unavailable}
+        latestUnavailable={latest.unavailable}
+        allTimeStale={allTime.stale}
+        latestStale={latest.stale}
+        filtersUnavailable={filters.unavailable}
+      />
+    </>
   );
 }

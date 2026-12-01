@@ -1,4 +1,4 @@
-import type { BotDetailDTO, Locale } from '@/types/api-contract';
+import type { BotDetailDTO, LeaderboardItemDTO, Locale } from '@/types/api-contract';
 
 export function buildDetailJsonLd(
   detail: BotDetailDTO,
@@ -36,6 +36,66 @@ export function serializeJsonLd(value: unknown): string {
     .replace(/</g, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
+}
+
+/**
+ * 首页三块结构化数据：只做事实描述，不含任何评级担保；🔴 折叠 Bot 不进入 ItemList，
+ * 因为公开名次与站点排序规则不一致。
+ */
+export function buildHomeJsonLd(input: {
+  locale: Locale;
+  siteUrl: URL | string;
+  items: LeaderboardItemDTO[];
+  total: number;
+}): Record<string, unknown>[] {
+  const base = new URL(input.siteUrl);
+  const home = new URL(`/${input.locale}/`, base).toString();
+  const ranked = input.items.filter((item) => item.safetyLevel !== 'red' && item.rank !== null);
+
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'BotHot',
+      url: home,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'BotHot',
+      url: home,
+      inLanguage: ['en', 'zh'],
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: new URL(`/${input.locale}/leaderboard?q={search_term_string}`, base).toString(),
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      numberOfItems: input.total,
+      itemListElement: ranked.map((item) => ({
+        '@type': 'ListItem',
+        position: item.rank,
+        name: item.name,
+        url: new URL(
+          `/${input.locale}/bots/${encodeURIComponent(item.slug)}`,
+          base,
+        ).toString(),
+      })),
+    },
+  ];
+}
+
+export function HomeJsonLd({ locale, siteUrl, items, total }: {
+  locale: Locale;
+  siteUrl: URL | string;
+  items: LeaderboardItemDTO[];
+  total: number;
+}) {
+  const data = buildHomeJsonLd({ locale, siteUrl, items, total });
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />;
 }
 
 export function BotDetailJsonLd({ detail, locale, siteUrl }: {

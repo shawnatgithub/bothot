@@ -1,4 +1,5 @@
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { boardDto, botItem } from '../../e2e/fixtures/leaderboard';
 import { newsItem } from '../../fixtures/news';
@@ -29,6 +30,8 @@ vi.mock('next-intl/server', () => ({
 }));
 
 import HomePage, { generateMetadata } from '@/app/[locale]/page';
+import { HomeDashboard } from '@/components/public/home/home-dashboard';
+import { HomeJsonLd } from '@/components/public/structured-data';
 
 interface DashboardProps {
   allTime: unknown;
@@ -69,11 +72,24 @@ const news = {
   stale: false,
 };
 
-async function renderDashboardProps(): Promise<DashboardProps> {
-  const dashboard = await HomePage({
+async function renderTree() {
+  const tree = await HomePage({
     params: Promise.resolve({ locale: 'en' }),
     searchParams: Promise.resolve({}),
-  }) as unknown as ReactElement<DashboardProps>;
+  }) as unknown as ReactElement<{ children: ReactNode }>;
+  const children = (
+    Array.isArray(tree.props.children) ? tree.props.children : [tree.props.children]
+  ) as ReactElement[];
+  return {
+    dashboard: children.find((child) => child?.type === HomeDashboard) as ReactElement<DashboardProps>,
+    jsonLd: renderToStaticMarkup(
+      children.find((child) => child?.type === HomeJsonLd) as ReactElement,
+    ),
+  };
+}
+
+async function renderDashboardProps(): Promise<DashboardProps> {
+  const { dashboard } = await renderTree();
   return dashboard.props;
 }
 
@@ -178,8 +194,18 @@ describe('home dashboard data', () => {
     expect(JSON.stringify(props)).not.toContain('private feed and cache detail');
   });
 
-  it('uses home-specific copy while preserving localized root canonical metadata', async () => {
-    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://bothot.test');
+  it('server-renders Organization, WebSite and ItemList structured data with real bot links', async () => {
+    const { jsonLd } = await renderTree();
+
+    expect(jsonLd).toContain('"@type":"Organization"');
+    expect(jsonLd).toContain('"@type":"WebSite"');
+    expect(jsonLd).toContain('"@type":"SearchAction"');
+    expect(jsonLd).toContain('"@type":"ItemList"');
+    expect(jsonLd).toContain('leaderboard?q={search_term_string}');
+    expect(jsonLd).toContain('http://127.0.0.1:3000/en/bots/returned-ninth');
+  });
+
+  it('uses home-specific copy while preserving localized root canonical metadata', async () => {    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://bothot.test');
 
     const metadata = await generateMetadata({ params: Promise.resolve({ locale: 'en' }) });
 
