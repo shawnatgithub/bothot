@@ -10,6 +10,8 @@ import { RiskBadge } from '@/components/public/leaderboard/risk-badge';
 import type { OfficialNewsView } from '@/lib/news/contracts';
 import { HomeBotPreview } from './home-bot-preview';
 import { HomeNewsSection } from './home-news';
+import { HomeStatePanel } from './home-state-panel';
+import { resolveHomeState } from './home-state';
 import { getPreviewItems } from './home-view-model';
 
 export interface HomeDashboardProps {
@@ -20,6 +22,8 @@ export interface HomeDashboardProps {
   news: OfficialNewsView;
   allTimeUnavailable: boolean;
   latestUnavailable: boolean;
+  allTimeStale: boolean;
+  latestStale: boolean;
   filtersUnavailable: boolean;
 }
 
@@ -90,14 +94,6 @@ function SectionHeading({
   );
 }
 
-function UnavailableState({ children }: { children: string }) {
-  return (
-    <div className="mt-6 border-y border-app-border bg-app-surface-subtle px-4 py-7 text-sm leading-6 text-app-muted">
-      <p role="status">{children}</p>
-    </div>
-  );
-}
-
 export async function HomeDashboard({
   locale,
   allTime,
@@ -106,14 +102,41 @@ export async function HomeDashboard({
   news,
   allTimeUnavailable,
   latestUnavailable,
+  allTimeStale,
+  latestStale,
   filtersUnavailable,
 }: HomeDashboardProps) {
   const t = await getTranslations({ locale, namespace: 'home' });
   const number = new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : 'en-US');
-  const snapshotUnavailable = allTimeUnavailable || allTime === null;
+  // 快照日期必须以 UTC 呈现：数据本身按 UTC 日切，用本地时区会显示成前一天。
+  const utcDate = (iso: string) => new Intl.DateTimeFormat(
+    locale === 'zh' ? 'zh-CN' : 'en-US',
+    { timeZone: 'UTC', year: 'numeric', month: 'short', day: '2-digit' },
+  ).format(new Date(iso));
   const topItems = getPreviewItems(allTime?.items ?? null, PREVIEW_LIMIT);
   const latestItems = getPreviewItems(latest?.items ?? null, PREVIEW_LIMIT);
-  const newBoardUnavailable = latestUnavailable || latest === null;
+  const topState = resolveHomeState({
+    hasRows: topItems.length > 0,
+    data: allTime,
+    stale: allTimeStale,
+    unavailable: allTimeUnavailable,
+    labels: {
+      empty: t('topEmpty'),
+      unavailable: t('topUnavailable'),
+      stale: allTime ? t('staleNote', { date: utcDate(allTime.updatedAtUtc) }) : '',
+    },
+  });
+  const latestState = resolveHomeState({
+    hasRows: latestItems.length > 0,
+    data: latest,
+    stale: latestStale,
+    unavailable: latestUnavailable,
+    labels: {
+      empty: t('latestEmpty'),
+      unavailable: t('latestUnavailable'),
+      stale: latest ? t('staleNote', { date: utcDate(latest.updatedAtUtc) }) : '',
+    },
+  });
 
   return (
     <div className="min-w-0 overflow-x-clip">
@@ -216,17 +239,12 @@ export async function HomeDashboard({
             href="/leaderboard"
             linkLabel={t('topViewAll')}
           />
-          {snapshotUnavailable ? (
-            <UnavailableState>{t('topUnavailable')}</UnavailableState>
-          ) : topItems.length === 0 ? (
-            <div className="mt-6 border-y border-app-border bg-app-surface px-4 py-8 text-sm text-app-muted">
-              <p>{t('topEmpty')}</p>
-            </div>
-          ) : (
+          {topState ? <HomeStatePanel {...topState} /> : null}
+          {topItems.length > 0 ? (
             <div className="mt-7 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               <HomeBotPreview items={topItems} locale={locale} />
             </div>
-          )}
+          ) : null}
         </div>
       </section>
 
@@ -239,13 +257,8 @@ export async function HomeDashboard({
             href="/new"
             linkLabel={t('latestViewAll')}
           />
-          {newBoardUnavailable ? (
-            <UnavailableState>{t('latestUnavailable')}</UnavailableState>
-          ) : latestItems.length === 0 ? (
-            <div className="mt-6 border-y border-app-border px-4 py-8 text-sm text-app-muted">
-              <p>{t('latestEmpty')}</p>
-            </div>
-          ) : (
+          {latestState ? <HomeStatePanel {...latestState} /> : null}
+          {latestItems.length > 0 ? (
             <ol className="mt-7 border-y border-app-border">
               {latestItems.map((item, index) => (
                 <li key={item.botId} className="border-b border-app-border last:border-b-0">
@@ -280,7 +293,7 @@ export async function HomeDashboard({
                 </li>
               ))}
             </ol>
-          )}
+          ) : null}
         </div>
       </section>
 
@@ -292,11 +305,9 @@ export async function HomeDashboard({
             <p className="mt-2 text-sm leading-6 text-app-muted">{t('categoriesDescription')}</p>
           </div>
           {filtersUnavailable ? (
-            <UnavailableState>{t('categoriesUnavailable')}</UnavailableState>
+            <HomeStatePanel tone="unavailable" message={t('categoriesUnavailable')} showRetry />
           ) : filters.categories.length === 0 ? (
-            <div className="mt-6 border-y border-app-border bg-app-surface px-4 py-8 text-sm text-app-muted">
-              <p>{t('categoriesEmpty')}</p>
-            </div>
+            <HomeStatePanel tone="empty" message={t('categoriesEmpty')} showRetry />
           ) : (
             <ul className="mt-7 grid border-l border-t border-app-border sm:grid-cols-2 lg:grid-cols-3">
               {filters.categories.map((category) => (

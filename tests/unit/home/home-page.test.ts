@@ -5,13 +5,15 @@ import { newsItem } from '../../fixtures/news';
 
 const boundary = vi.hoisted(() => ({
   filters: vi.fn(),
-  leaderboard: vi.fn(),
+  preview: vi.fn(),
   news: vi.fn(),
   capture: vi.fn(),
 }));
 
 vi.mock('@/lib/public-api/filters', () => ({ getPublicFilters: boundary.filters }));
-vi.mock('@/lib/public-api/leaderboard', () => ({ getLeaderboard: boundary.leaderboard }));
+vi.mock('@/lib/public-api/leaderboard-preview', () => ({
+  getLeaderboardPreview: boundary.preview,
+}));
 vi.mock('@/lib/news', () => ({ getOfficialNews: boundary.news }));
 vi.mock('@/lib/public-api/http', () => ({ capturePublicApiError: boundary.capture }));
 vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
@@ -35,6 +37,8 @@ interface DashboardProps {
   news: unknown;
   allTimeUnavailable: boolean;
   latestUnavailable: boolean;
+  allTimeStale: boolean;
+  latestStale: boolean;
   filtersUnavailable: boolean;
 }
 
@@ -75,8 +79,12 @@ async function renderDashboardProps(): Promise<DashboardProps> {
 
 beforeEach(() => {
   vi.resetAllMocks();
-  boundary.leaderboard.mockImplementation(({ query }: { query: { board: string } }) => (
-    Promise.resolve(query.board === 'all_time' ? allTime : latest)
+  boundary.preview.mockImplementation((query: { board: string }) => (
+    Promise.resolve({
+      data: query.board === 'all_time' ? allTime : latest,
+      unavailable: false,
+      stale: false,
+    })
   ));
   boundary.filters.mockResolvedValue(filters);
   boundary.news.mockResolvedValue(news);
@@ -88,14 +96,20 @@ describe('home dashboard data', () => {
   it('loads independent all-time, new-board, filter, and official-news data without changing returned order', async () => {
     const props = await renderDashboardProps();
 
-    expect(boundary.leaderboard).toHaveBeenCalledTimes(2);
-    expect(boundary.leaderboard).toHaveBeenCalledWith(expect.objectContaining({
-      query: expect.objectContaining({ board: 'all_time', locale: 'en', page: 1, redPage: 1 }),
-      userId: null,
+    expect(boundary.preview).toHaveBeenCalledTimes(2);
+    expect(boundary.preview).toHaveBeenCalledWith(expect.objectContaining({
+      board: 'all_time',
+      locale: 'en',
+      page: 1,
+      redPage: 1,
+      pageSize: 3,
     }));
-    expect(boundary.leaderboard).toHaveBeenCalledWith(expect.objectContaining({
-      query: expect.objectContaining({ board: 'new', locale: 'en', page: 1, redPage: 1 }),
-      userId: null,
+    expect(boundary.preview).toHaveBeenCalledWith(expect.objectContaining({
+      board: 'new',
+      locale: 'en',
+      page: 1,
+      redPage: 1,
+      pageSize: 3,
     }));
     expect(boundary.filters).toHaveBeenCalledWith('en');
     expect(boundary.news).toHaveBeenCalledWith({ limit: 6 });
@@ -106,6 +120,8 @@ describe('home dashboard data', () => {
       news,
       allTimeUnavailable: false,
       latestUnavailable: false,
+      allTimeStale: false,
+      latestStale: false,
       filtersUnavailable: false,
     });
     expect((props.allTime as typeof allTime).items.map((item) => item.botId))
@@ -115,10 +131,10 @@ describe('home dashboard data', () => {
   });
 
   it('keeps failures independent and marks unavailable sections without exposing error details', async () => {
-    boundary.leaderboard.mockImplementation(({ query }: { query: { board: string } }) => (
-      query.board === 'all_time'
-        ? Promise.reject(new Error('private database detail'))
-        : Promise.resolve(latest)
+    boundary.preview.mockImplementation((query: { board: string }) => (
+      Promise.resolve(query.board === 'all_time'
+        ? { data: null, unavailable: true, stale: false }
+        : { data: latest, unavailable: false, stale: true })
     ));
     boundary.filters.mockRejectedValue(new Error('private filter detail'));
 
@@ -130,11 +146,11 @@ describe('home dashboard data', () => {
       filters: { connectors: [], categories: [] },
       allTimeUnavailable: true,
       latestUnavailable: false,
+      allTimeStale: false,
+      latestStale: true,
       filtersUnavailable: true,
     });
-    expect(boundary.capture).toHaveBeenCalledWith('home-all-time');
     expect(boundary.capture).toHaveBeenCalledWith('home-filters');
-    expect(JSON.stringify(props)).not.toContain('private database detail');
     expect(JSON.stringify(props)).not.toContain('private filter detail');
   });
 

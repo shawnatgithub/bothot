@@ -5,16 +5,18 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import type {
   BoardType,
-  LeaderboardResponseDTO,
   Locale,
   PublicFiltersDTO,
 } from '@/types/api-contract';
 import { LeaderboardQuerySchema } from '@/types/api-contract';
 import { getSiteUrl, publicMetadata } from '@/components/public/seo-url';
 import { HomeDashboard } from '@/components/public/home/home-dashboard';
-import { getLeaderboard } from '@/lib/public-api/leaderboard';
 import { getPublicFilters } from '@/lib/public-api/filters';
 import { capturePublicApiError } from '@/lib/public-api/http';
+import {
+  getLeaderboardPreview,
+  type LeaderboardPreviewResult,
+} from '@/lib/public-api/leaderboard-preview';
 import { getOfficialNews } from '@/lib/news';
 import type { OfficialNewsView } from '@/lib/news/contracts';
 
@@ -29,23 +31,14 @@ export interface HomePageProps {
 async function loadPreview(
   locale: Locale,
   board: Extract<BoardType, 'all_time' | 'new'>,
-): Promise<{ data: LeaderboardResponseDTO | null; unavailable: boolean }> {
-  try {
-    const data = await getLeaderboard({
-      query: LeaderboardQuerySchema.parse({
-        board,
-        locale,
-        page: 1,
-        redPage: 1,
-        pageSize: PREVIEW_PAGE_SIZE,
-      }),
-      userId: null,
-    });
-    return { data, unavailable: false };
-  } catch {
-    capturePublicApiError(board === 'all_time' ? 'home-all-time' : 'home-latest');
-    return { data: null, unavailable: true };
-  }
+): Promise<LeaderboardPreviewResult> {
+  return getLeaderboardPreview(LeaderboardQuerySchema.parse({
+    board,
+    locale,
+    page: 1,
+    redPage: 1,
+    pageSize: PREVIEW_PAGE_SIZE,
+  }));
 }
 
 async function loadFilters(
@@ -123,6 +116,8 @@ export default async function HomePage({ params }: HomePageProps) {
       news={news.data}
       allTimeUnavailable={allTime.unavailable}
       latestUnavailable={latest.unavailable}
+      allTimeStale={allTime.stale}
+      latestStale={latest.stale}
       filtersUnavailable={filters.unavailable}
     />
   );
