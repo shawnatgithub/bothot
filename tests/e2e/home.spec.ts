@@ -116,11 +116,11 @@ test('renders the English discovery dashboard with canonical metadata and real r
       .getByRole('link', { name: 'View new Bots' }),
   ).toHaveAttribute('href', '/en/new');
   await expect(main.getByRole('region', { name: 'Explore by category' })).toBeVisible();
-  for (const label of ['01 / SNAPSHOT', '02 / BOARDS', '05 / CATEGORIES', '06 / NEWS']) {
-    await expect(main.getByText(label, { exact: true })).toHaveCount(0);
+  for (const index of ['01 / boards', '02 / top-bots', '03 / latest-bots', '04 / categories', '05 / news']) {
+    await expect(main.locator(`[data-index="${index}"]`)).toBeVisible();
   }
-  for (const label of ['BOARDS', 'CATEGORIES', 'NEWS']) {
-    await expect(main.getByText(label, { exact: true })).toBeVisible();
+  for (const label of ['01 / SNAPSHOT', '06 / NEWS']) {
+    await expect(main.getByText(label, { exact: true })).toHaveCount(0);
   }
   await expect(main.getByRole('heading', { name: 'Audit snapshot' })).toHaveCount(0);
   await expect(
@@ -153,14 +153,15 @@ test('renders the Chinese dashboard with localized metadata, CTAs, and honest ne
   await expect(main.getByRole('link', { name: '浏览 Bot 广场', exact: true }))
     .toHaveAttribute('href', '/zh/square');
 
-  for (const englishLabel of ['01 / SNAPSHOT', '02 / BOARDS', '05 / CATEGORIES', '06 / NEWS']) {
+  for (const index of ['01 / boards', '02 / top-bots', '03 / latest-bots', '04 / categories', '05 / news']) {
+    await expect(main.locator(`[data-index="${index}"]`)).toBeVisible();
+  }
+  for (const chineseLabel of [['01 / boards', '01 / 榜单'], ['04 / categories', '04 / 分类'], ['05 / news', '05 / 新闻']] as const) {
+    await expect(main.locator(`[data-index="${chineseLabel[0]}"]`)).toHaveText(chineseLabel[1]);
+  }
+  for (const englishLabel of ['01 / SNAPSHOT', '06 / NEWS']) {
     await expect(main.getByText(englishLabel, { exact: true })).toHaveCount(0);
   }
-  for (const chineseLabel of ['榜单', '分类', '新闻']) {
-    await expect(main.getByText(chineseLabel, { exact: true })).toBeVisible();
-  }
-  await expect(main.getByText('01 / 快照', { exact: true })).toHaveCount(0);
-  await expect(main.getByText('02 / 榜单', { exact: true })).toHaveCount(0);
   await expect(main.getByRole('heading', { name: '审计快照' })).toHaveCount(0);
   await expect(
     main.getByRole('img', { name: '自动化节点互联的抽象网络' }),

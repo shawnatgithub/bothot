@@ -62,14 +62,41 @@ function ArrowIcon() {
   );
 }
 
+function SectionIndex({
+  index,
+  slug,
+  label,
+  className = 'text-app-muted',
+}: {
+  index: string;
+  slug: string;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <p
+      data-index={`${index} / ${slug}`}
+      className={`font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] ${className}`}
+    >
+      {index} / {label}
+    </p>
+  );
+}
+
 function SectionHeading({
   titleId,
+  index,
+  slug,
+  eyebrow,
   title,
   description,
   href,
   linkLabel,
 }: {
   titleId: string;
+  index: string;
+  slug: string;
+  eyebrow: string;
   title: string;
   description: string;
   href: string;
@@ -78,7 +105,8 @@ function SectionHeading({
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h2 id={titleId} className="text-2xl font-semibold tracking-[-0.025em] text-app-ink sm:text-3xl">
+        <SectionIndex index={index} slug={slug} label={eyebrow} />
+        <h2 id={titleId} className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-app-ink sm:text-3xl">
           {title}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-app-muted">{description}</p>
@@ -199,22 +227,22 @@ export async function HomeDashboard({
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-app-muted">{t('boardsIndex')}</p>
+              <SectionIndex index="01" slug="boards" label={t('boardsIndex')} />
               <h2 id="home-boards-title" className="mt-2 text-xl font-semibold tracking-[-0.025em] text-app-ink">{t('boardsTitle')}</h2>
             </div>
             <p className="max-w-md text-sm leading-6 text-app-muted">{t('boardsDescription')}</p>
           </div>
-          <ol className="mt-6 grid border-y border-app-border md:grid-cols-3">
+          <ol data-section="boards" className="mt-6 grid border-y border-app-border md:grid-cols-3">
             {BOARDS.map((board, index) => {
               const titleId = `home-board-${board.key}-title`;
               const descriptionId = `home-board-${board.key}-description`;
               return (
-                <li key={board.key} className="min-w-0 border-b border-app-border last:border-b-0 md:border-b-0 md:border-l md:first:border-l-0">
+                <li key={board.key} className="h-full min-w-0 border-b border-app-border last:border-b-0 md:border-b-0 md:border-l md:first:border-l-0">
                   <Link
                     href={board.href}
                     aria-labelledby={titleId}
                     aria-describedby={descriptionId}
-                    className="group flex min-h-32 min-w-0 items-start gap-4 px-4 py-5 transition-colors hover:bg-app-surface sm:px-5"
+                    className="group flex h-full min-h-32 min-w-0 items-start gap-4 px-4 py-5 transition-colors hover:bg-app-surface sm:px-5"
                   >
                     <span className="pt-1 font-mono text-[0.6875rem] text-app-muted">0{index + 1}</span>
                     <span className="min-w-0 flex-1">
@@ -234,6 +262,9 @@ export async function HomeDashboard({
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <SectionHeading
             titleId="home-top-title"
+            index="02"
+            slug="top-bots"
+            eyebrow={t('topTitle')}
             title={t('topTitle')}
             description={t('topDescription')}
             href="/leaderboard"
@@ -252,6 +283,9 @@ export async function HomeDashboard({
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <SectionHeading
             titleId="home-latest-title"
+            index="03"
+            slug="latest-bots"
+            eyebrow={t('latestTitle')}
             title={t('latestTitle')}
             description={t('latestDescription')}
             href="/new"
@@ -300,7 +334,7 @@ export async function HomeDashboard({
       <section aria-labelledby="home-categories-title" className="border-b border-app-border">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="max-w-2xl">
-            <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-app-muted">{t('categoriesIndex')}</p>
+            <SectionIndex index="04" slug="categories" label={t('categoriesIndex')} />
             <h2 id="home-categories-title" className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-app-ink sm:text-3xl">{t('categoriesTitle')}</h2>
             <p className="mt-2 text-sm leading-6 text-app-muted">{t('categoriesDescription')}</p>
           </div>
@@ -309,12 +343,12 @@ export async function HomeDashboard({
           ) : filters.categories.length === 0 ? (
             <HomeStatePanel tone="empty" message={t('categoriesEmpty')} showRetry />
           ) : (
-            <ul className="mt-7 grid border-l border-t border-app-border sm:grid-cols-2 lg:grid-cols-3">
+            <ul data-section="categories" className="mt-7 grid min-w-0 gap-px border border-app-border bg-app-border sm:grid-cols-2 lg:grid-cols-4">
               {filters.categories.map((category) => (
-                <li key={category.key} className="min-w-0 border-b border-r border-app-border">
+                <li key={category.key} className="min-w-0 bg-app-surface">
                   <Link
                     href={`/leaderboard?category=${encodeURIComponent(category.key)}`}
-                    className="group flex min-h-28 min-w-0 items-center justify-between gap-4 bg-app-surface p-5 transition-colors hover:bg-app-accent-soft"
+                    className="group flex min-h-28 min-w-0 items-center justify-between gap-4 p-5 transition-colors hover:bg-app-accent-soft"
                   >
                     <span className="min-w-0">
                       <span className="block break-words text-base font-semibold text-app-ink">{category.name}</span>
@@ -334,7 +368,7 @@ export async function HomeDashboard({
       <section aria-labelledby="home-news-title" className="bg-app-ink text-app-surface">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center lg:px-8 lg:py-14">
           <div className="min-w-0">
-            <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-app-surface/60">{t('newsIndex')}</p>
+            <SectionIndex index="05" slug="news" label={t('newsIndex')} className="text-app-surface/60" />
             <h2 id="home-news-title" className="mt-2 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">{t('newsTitle')}</h2>
             <p className="mt-3 max-w-md text-sm leading-6 text-app-surface/65">{t('newsDescription')}</p>
             <Link
