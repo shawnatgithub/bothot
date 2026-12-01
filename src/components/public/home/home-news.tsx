@@ -30,7 +30,7 @@ function NewsCard({
 }) {
   return (
     <article className="group flex min-w-0 flex-col border border-app-surface/15 bg-app-surface/[0.04] p-5 transition duration-200 hover:-translate-y-0.5 hover:border-app-surface/30 motion-reduce:transform-none motion-reduce:transition-none">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-app-surface/60">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-app-surface/75">
         <span className="min-w-0 break-words font-medium text-app-surface/80">{item.sourceName}</span>
         <time dateTime={item.publishedAt} className="shrink-0 font-mono">{date}</time>
       </div>
@@ -38,11 +38,11 @@ function NewsCard({
         {item.title}
       </h3>
       {locale === 'zh' && item.language.toLowerCase().startsWith('en') ? (
-        <p className="mt-3 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-app-surface/55">
+        <p className="mt-3 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-app-surface/80">
           {sourceSummaryLabel}
         </p>
       ) : null}
-      <p lang={item.language} className="mt-2 break-words text-sm leading-6 text-app-surface/70">
+      <p lang={item.language} className="mt-2 break-words text-sm leading-6 text-app-surface/80">
         {item.summary}
       </p>
       <a
@@ -92,7 +92,7 @@ export function HomeNewsSection({
   return (
     <div className="min-w-0">
       {news.stale && refreshedAt ? (
-        <p role="status" className="mb-5 border-l-2 border-app-accent pl-4 text-sm leading-6 text-app-surface/75">
+        <p role="status" className="mb-5 border-l-2 border-app-accent pl-4 text-sm leading-6 text-app-surface/85">
           {t('newsStale', { date: refreshedAt })}
         </p>
       ) : null}

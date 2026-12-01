@@ -8,6 +8,8 @@ import {
   createNewsId,
   dedupeNewsItems,
   deriveSummary,
+  isDuplicateSummary,
+  isNoiseNewsTitle,
   isRelevantNews,
   mergeNewsItems,
   normalizeLanguage,
@@ -149,5 +151,25 @@ describe('official news stored DTO validation', () => {
     expect(OfficialNewsItemSchema.safeParse(newsItem({ publishedAt: 'yesterday' })).success).toBe(false);
     expect(OfficialNewsItemSchema.safeParse(newsItem({ language: 'invalid_language' })).success).toBe(false);
     expect(OfficialNewsItemSchema.safeParse(newsItem({ articleUrl: 'javascript:alert(1)' })).success).toBe(false);
+  });
+});
+
+describe('summary deduplication (audit P1)', () => {
+  it('flags summaries identical or near-identical to the title', () => {
+    expect(isDuplicateSummary('Cyber Monday deals', 'Cyber Monday deals')).toBe(true);
+    expect(isDuplicateSummary('Cyber Monday deals', 'cyber-monday  deals!')).toBe(true);
+    expect(isDuplicateSummary('Cyber Monday deals', 'Cyber Monday deals live blog')).toBe(true);
+    expect(isDuplicateSummary('Cyber Monday deals', 'Retailers slash prices for Cyber Monday')).toBe(false);
+    expect(isDuplicateSummary('Cyber Monday deals', '')).toBe(false);
+  });
+});
+
+describe('noise title filter (audit P1)', () => {
+  it('rejects quiz, sponsored, promoted, and advertorial headlines', () => {
+    expect(isNoiseNewsTitle('YourStory weekly quiz: AI agents edition')).toBe(true);
+    expect(isNoiseNewsTitle('Sponsored: the future of work')).toBe(true);
+    expect(isNoiseNewsTitle('Promoted content roundup')).toBe(true);
+    expect(isNoiseNewsTitle('Agent automation toolkit ships v2')).toBe(false);
+    expect(isNoiseNewsTitle('Automation stocks wobble after earnings')).toBe(false);
   });
 });

@@ -4,6 +4,7 @@ import type { NewsListItem, NewsListPage, PublicNewsSource } from '@/lib/news/qu
 import { NewsFlow } from './news-flow';
 import { NewsHeroCard } from './news-card';
 import { NewsroomAside } from './newsroom-aside';
+import { NewsRetryButton } from './news-retry-button';
 import { formatNewsDate } from './date-format';
 import { NEWS_TABS, topicLabelKey, type NewsTopicFilter } from './topic-labels';
 
@@ -11,6 +12,9 @@ import { NEWS_TABS, topicLabelKey, type NewsTopicFilter } from './topic-labels';
  * 新闻站主视图（36Kr 式版式）：深色页头 + 主题 Chips + 头条大卡 +
  * 信息流 + 右侧热点榜/订阅源。全部为服务端渲染骨架，信息流内
  * 「加载更多」由客户端组件接管。
+ *
+ * 数据库不可用时渲染降级面板（审核建议 P0）：保留页头与导航，
+ * 提供显式 Retry 按钮而不是抛 500。
  */
 export async function NewsroomView({
   locale,
@@ -18,12 +22,14 @@ export async function NewsroomView({
   list,
   hot,
   sources,
+  unavailable = false,
 }: {
   locale: string;
   topic: NewsTopicFilter;
   list: NewsListPage;
   hot: NewsListItem[];
   sources: PublicNewsSource[];
+  unavailable?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: 'news' });
   const [hero, ...rest] = list.items;
@@ -66,20 +72,29 @@ export async function NewsroomView({
           })}
         </nav>
 
-        <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="min-w-0">
-            {hero ? (
-              <NewsHeroCard item={hero} date={formatNewsDate(locale, hero.publishedAt)} />
-            ) : null}
-            <section aria-label={t('latestLabel')} className="mt-6 min-w-0">
-              <h2 className="mb-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-app-muted">
-                {t('latestLabel')}
-              </h2>
-              <NewsFlow initialPage={{ ...list, items: rest }} topic={topic} suppressEmpty={Boolean(hero)} />
-            </section>
+        {unavailable && list.items.length === 0 ? (
+          <div className="rounded-app border border-dashed border-app-border bg-app-surface px-6 py-16 text-center">
+            <p role="status" className="text-sm leading-6 text-app-muted">{t('unavailable')}</p>
+            <div className="flex justify-center">
+              <NewsRetryButton />
+            </div>
           </div>
-          <NewsroomAside hot={hot} sources={sources} />
-        </div>
+        ) : (
+          <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <div className="min-w-0">
+              {hero ? (
+                <NewsHeroCard item={hero} date={formatNewsDate(locale, hero.publishedAt)} />
+              ) : null}
+              <section aria-label={t('latestLabel')} className="mt-6 min-w-0">
+                <h2 className="mb-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-app-muted">
+                  {t('latestLabel')}
+                </h2>
+                <NewsFlow initialPage={{ ...list, items: rest }} topic={topic} suppressEmpty={Boolean(hero)} />
+              </section>
+            </div>
+            <NewsroomAside hot={hot} sources={sources} />
+          </div>
+        )}
       </div>
     </div>
   );

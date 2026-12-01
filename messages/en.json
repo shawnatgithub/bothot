@@ -97,8 +97,8 @@
     "categoriesEmpty": "No categories are available yet.",
     "categoriesUnavailable": "Category entries could not be loaded. Counts stay hidden until real data is available.",
     "categoryCount": "Active Bots: {count}",
-    "newsTitle": "Official-source news",
-    "newsDescription": "Selected Bots, Agents, and automation reports from official RSS feeds and blogs. Summaries stay in the source language.",
+    "newsTitle": "Industry & ecosystem news",
+    "newsDescription": "Bot, agent, and automation coverage aggregated from public feeds and search endpoints. Summaries stay in the source language.",
     "newsEmpty": "No relevant official-source news is available yet.",
     "newsUnavailable": "Official-source news is temporarily unavailable. Bot rankings and categories remain available.",
     "newsStale": "Live collection is delayed. Showing cached stories refreshed {date}.",
@@ -941,7 +941,8 @@
     "disclaimer": "Stories are aggregated from third-party media and link to the original publishers; listing does not constitute any safety guarantee and does not represent BotHot’s position.",
     "refreshedLabel": "Updated",
     "staleNotice": "Feed data was last refreshed on {date}.",
-    "backToHome": "Back to home"
+    "backToHome": "Back to home",
+    "retry": "Retry"
   },
   "adminNews": {
     "title": "News management",

@@ -4,7 +4,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { publicMetadata } from '@/components/public/seo-url';
-import { getHotNews, getNewsList, getPublicNewsSources } from '@/lib/news/queries';
+import { capturePublicApiError } from '@/lib/public-api/http';
+import {
+  getHotNews,
+  getNewsList,
+  getPublicNewsSources,
+} from '@/lib/news/queries';
+import type { NewsListItem, NewsListPage, PublicNewsSource } from '@/lib/news/queries';
 import type { NewsTopic } from '@/generated/prisma/enums';
 import type { NewsTopicFilter } from '@/components/public/news/topic-labels';
 import { NewsroomView } from '@/components/public/news/newsroom-view';
@@ -41,11 +47,38 @@ export default async function NewsPage({ params, searchParams }: Props) {
   const { topic: topicParam } = await searchParams;
   const topic = parseTopic(Array.isArray(topicParam) ? topicParam[0] : topicParam);
 
-  const [list, hot, sources] = await Promise.all([
-    getNewsList({ topic: topic === 'all' ? null : topic, limit: 20 }),
-    getHotNews({ limit: 10 }),
-    getPublicNewsSources(),
-  ]);
+  // 优雅降级（审核建议 P0）：数据库故障时渲染降级面板 + Retry，
+  // 而不是让整页抛 500。
+  let unavailable = false;
+  let list: NewsListPage = { items: [], nextCursor: null };
+  let hot: NewsListItem[] = [];
+  let sources: PublicNewsSource[] = [];
 
-  return <NewsroomView locale={locale} topic={topic} list={list} hot={hot} sources={sources} />;
+  try {
+    list = await getNewsList({ topic: topic === 'all' ? null : topic, limit: 20 });
+  } catch {
+    unavailable = true;
+    capturePublicApiError('news-page-list');
+  }
+  try {
+    hot = await getHotNews({ limit: 10 });
+  } catch {
+    capturePublicApiError('news-page-hot');
+  }
+  try {
+    sources = await getPublicNewsSources();
+  } catch {
+    capturePublicApiError('news-page-sources');
+  }
+
+  return (
+    <NewsroomView
+      locale={locale}
+      topic={topic}
+      list={list}
+      hot={hot}
+      sources={sources}
+      unavailable={unavailable}
+    />
+  );
 }

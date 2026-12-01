@@ -97,8 +97,8 @@
     "categoriesEmpty": "暂时还没有可用分类。",
     "categoriesUnavailable": "分类入口暂时无法加载。在获得真实数据之前，不展示任何数量。",
     "categoryCount": "收录 Bot：{count}",
-    "newsTitle": "官方来源新闻",
-    "newsDescription": "来自官方 RSS 和博客的 Bot、Agent 与自动化相关报道。摘要保留来源语言。",
+    "newsTitle": "行业生态动态",
+    "newsDescription": "聚合自公开源与检索端点的 Bot、Agent 与自动化报道；摘要保留原文语言。",
     "newsEmpty": "暂时没有相关的官方来源新闻。",
     "newsUnavailable": "官方来源新闻暂时无法加载。Bot 排行榜和分类仍可查看。",
     "newsStale": "实时采集有所延迟。当前展示 {date} 刷新的缓存报道。",
@@ -941,7 +941,8 @@
     "disclaimer": "内容聚合自第三方媒体并链接至原文出处；收录不代表 BotHot 立场，也不构成任何安全保证。",
     "refreshedLabel": "更新于",
     "staleNotice": "数据上次刷新于 {date}。",
-    "backToHome": "返回首页"
+    "backToHome": "返回首页",
+    "retry": "重试"
   },
   "adminNews": {
     "title": "新闻管理",

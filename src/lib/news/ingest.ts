@@ -11,6 +11,7 @@ import {
 } from './contracts';
 import { fetchOfficialFeed } from './collector';
 import { fetchJsonApiSource } from './api-source';
+import { isDuplicateSummary, isNoiseNewsTitle } from './normalize';
 import { NewsCollectionError } from './parser';
 import { classifyNewsTopic, resolveNewsTopic } from './topics';
 
@@ -89,16 +90,21 @@ export async function ingestNewsSource(
       now,
     });
 
-    const capped = items.slice(0, source.maxItemsPerFetch);
+    // 噪声过滤（quiz/软文/推广）+ 单源条数上限
+    const capped = items.filter((item) => !isNoiseNewsTitle(item.title))
+      .slice(0, source.maxItemsPerFetch);
     const rows = capped.map((item) => {
       const classified = classifyNewsTopic(item.title, item.summary);
+      const summary = item.summary && !isDuplicateSummary(item.title, item.summary)
+        ? item.summary
+        : null;
       return {
         sourceId: source.id,
         externalId: item.id,
         canonicalKey: item.canonicalUrl,
         url: item.articleUrl,
         title: item.title,
-        summary: item.summary || null,
+        summary,
         imageUrl: item.imageUrl ?? null,
         author: item.author ?? null,
         language: item.language,

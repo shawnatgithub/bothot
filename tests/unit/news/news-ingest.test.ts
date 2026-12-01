@@ -169,6 +169,55 @@ describe('ingestNewsSource', () => {
 });
 
 describe('api source kind (JSON search endpoints)', () => {
+describe('noise and duplicate-summary filtering (audit P1)', () => {
+  it('drops quiz and sponsored entries before capping', async () => {
+    const items = [
+      {
+        title: 'YourStory weekly quiz on AI',
+        link: 'https://openai.com/news/quiz/',
+        description: 'A quiz.',
+        pubDate: 'Mon, 23 Nov 2026 10:00:00 GMT',
+      },
+      {
+        title: 'Agent automation release 2',
+        link: 'https://openai.com/news/release-2/',
+        description: 'Agent automation description 2.',
+        pubDate: 'Mon, 23 Nov 2026 11:00:00 GMT',
+      },
+    ];
+    const feedItems = items.map((item) =>
+      `<item><title>${item.title}</title><link>${item.link}</link><description>${item.description}</description><pubDate>${item.pubDate}</pubDate></item>`,
+    ).join('');
+    const feed = `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>${feedItems}</channel></rss>`;
+    const { client, createMany } = fakeClient({ createMany: vi.fn(async () => ({ count: 1 })) });
+    const fetchImpl = vi.fn<typeof fetch>(async () => new Response(feed, { status: 200, headers: XML_HEADERS }));
+
+    const result = await ingestNewsSource(client, sourceRow(), { fetchImpl, now: () => NEWS_NOW, trigger: 'cron' });
+
+    expect(result).toMatchObject({ status: 'ok', fetched: 1, inserted: 1 });
+    const rows = createMany.mock.calls[0]?.[0]?.data as Array<Record<string, unknown>>;
+    expect(rows[0]?.title).toContain('Agent automation release');
+  });
+
+  it('nulls summaries that merely repeat the title', async () => {
+    const feed = `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>
+      <item>
+        <title>Cyber Monday AI agent deals</title>
+        <link>https://openai.com/news/cyber-monday/</link>
+        <description><![CDATA[<p>Cyber Monday AI agent deals</p>]]></description>
+        <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
+      </item>
+    </channel></rss>`;
+    const { client, createMany } = fakeClient();
+    const fetchImpl = vi.fn<typeof fetch>(async () => new Response(feed, { status: 200, headers: XML_HEADERS }));
+
+    await ingestNewsSource(client, sourceRow(), { fetchImpl, now: () => NEWS_NOW, trigger: 'cron' });
+
+    const rows = createMany.mock.calls[0]?.[0]?.data as Array<Record<string, unknown>>;
+    expect(rows[0]?.summary).toBeNull();
+  });
+});
+
   it('maps configured JSON fields into candidates', async () => {
     const { client, createMany } = fakeClient();
     const payload = {
