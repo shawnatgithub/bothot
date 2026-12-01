@@ -35,6 +35,7 @@
     "trending": "本周飙升",
     "news": "最新动态",
     "methodology": "审计方法论",
+    "submit": "提交 Bot",
     "searchLabel": "搜索 Bot",
     "searchPlaceholder": "搜索 Bot、作者或连接器",
     "searchSubmit": "搜索",
@@ -361,7 +362,9 @@
   "footer": {
     "disclaimer": "BotHot 是独立的第三方网站，与 SpaceXSI、xAI 及 X 均无关联，也未获得其认可或授权。Grok 及相关名称和商标归其各自权利人所有。BotHot 审计只检查 Bot 公开页面展示的配置，无法检查自定义代码、MCP 服务和私有 skills；审计结果不代表 Bot 的实际运行行为，也不构成任何安全保证。安装前请在官方页面核对授权范围。",
     "independent": "独立第三方网站",
-    "linksLabel": "网站链接",
+    "discover": "探索",
+    "product": "产品",
+    "legalNav": "法律",
     "methodology": "审计方法论",
     "privacy": "隐私政策",
     "terms": "用户协议",

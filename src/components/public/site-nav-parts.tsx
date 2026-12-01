@@ -260,9 +260,11 @@ function DiscoverMenu() {
         <ChevronIcon />
       </summary>
       <div className="absolute left-0 top-full z-50 mt-1 w-60 rounded-app border border-app-border bg-app-surface p-2 shadow-lg">
-        <ul className="space-y-1">
-          <NavList items={SECONDARY_NAV_ITEMS} currentPath={currentPath} />
-        </ul>
+        <nav aria-label={t('discover')}>
+          <ul className="space-y-1">
+            <NavList items={SECONDARY_NAV_ITEMS} currentPath={currentPath} />
+          </ul>
+        </nav>
       </div>
     </details>
   );
