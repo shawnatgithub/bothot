@@ -103,7 +103,8 @@ for (const locale of ['en', 'zh'] as const) {
     page,
     baseURL,
   }) => {
-    for (const path of [`/${locale}/leaderboard`, `/${locale}/news`]) {
+    for (const suffix of ['/leaderboard', '/news']) {
+      const path = `/${locale}${suffix}`;
       await page.goto(`${baseURL ?? ''}${path}`, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
@@ -112,7 +113,7 @@ for (const locale of ['en', 'zh'] as const) {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /^index/);
       await expect(
         page.locator('head link[rel="alternate"][hreflang="x-default"]'),
-      ).toHaveAttribute('href', new RegExp(`/en${path}$`));
+      ).toHaveAttribute('href', new RegExp(`/en${suffix}$`));
     }
   });
 }

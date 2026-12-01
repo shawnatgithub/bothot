@@ -762,7 +762,12 @@ test('keeps local search and red pagination out of the RSC navigation queue', as
   });
   const rscRequests: string[] = [];
   page.on('request', (request) => {
-    if (request.headers().rsc && new URL(request.url()).pathname === '/en/leaderboard') {
+    // 生产模式下列表里的 <Link> 会带 Next-Router-Prefetch 预取路由树，那不是导航请求。
+    if (
+      request.headers().rsc &&
+      !request.headers()['next-router-prefetch'] &&
+      new URL(request.url()).pathname === '/en/leaderboard'
+    ) {
       rscRequests.push(request.url());
     }
   });
