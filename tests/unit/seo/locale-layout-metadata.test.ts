@@ -23,7 +23,9 @@ vi.mock('next-intl', async (importOriginal) => {
 vi.mock('next-auth/react', () => ({
   SessionProvider: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock('@/components/public/site-header', () => ({ SiteHeader: () => null }));
+vi.mock('@/components/public/app-shell', () => ({
+  PublicAppShell: ({ children }: { children: ReactNode }) => children,
+}));
 vi.mock('@/components/public/site-footer', () => ({ SiteFooter: () => null }));
 vi.mock('@/components/public/login-dialog-provider', () => ({ LoginDialogProvider: ({ children }: { children: ReactNode }) => children }));
 vi.mock('@/components/public/in-app-browser-notice', () => ({ InAppBrowserNotice: () => null }));

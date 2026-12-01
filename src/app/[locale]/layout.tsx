@@ -8,7 +8,7 @@ import { SessionProvider } from 'next-auth/react';
 import { routing } from '@/i18n/routing';
 import type { Locale } from '@/types/api-contract';
 import { getSiteUrl, publicMetadata } from '@/components/public/seo-url';
-import { SiteHeader } from '@/components/public/site-header';
+import { PublicAppShell } from '@/components/public/app-shell';
 import { SiteFooter } from '@/components/public/site-footer';
 import { LoginDialogProvider } from '@/components/public/login-dialog-provider';
 import { InAppBrowserNotice } from '@/components/public/in-app-browser-notice';
@@ -76,22 +76,19 @@ export default async function LocaleLayout({
             timeZone="UTC"
           >
             <LoginDialogProvider>
-              <div className="flex min-h-screen flex-col">
-                <div className="flex flex-1 flex-col lg:pl-[var(--app-sidebar-width)]">
-                  <a
-                    href="#main-content"
-                    className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-app focus:bg-app-ink focus:px-4 focus:py-3 focus:text-app-surface"
-                  >
-                    {t('skipToContent')}
-                  </a>
-                  <InAppBrowserNotice />
-                  <SiteHeader />
-                  <main id="main-content" tabIndex={-1} className="flex-1">
-                    {children}
-                  </main>
-                  <SiteFooter />
-                </div>
-              </div>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-app focus:bg-app-ink focus:px-4 focus:py-3 focus:text-app-surface"
+              >
+                {t('skipToContent')}
+              </a>
+              <InAppBrowserNotice />
+              <PublicAppShell>
+                <main id="main-content" tabIndex={-1} className="flex-1">
+                  {children}
+                </main>
+                <SiteFooter />
+              </PublicAppShell>
             </LoginDialogProvider>
           </NextIntlClientProvider>
         </SessionProvider>

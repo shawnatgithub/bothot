@@ -51,6 +51,7 @@
   --app-focus: #0284c7;
   --app-radius: 0.75rem;
   --app-sidebar-width: 15.5rem;
+  --app-content-width: 1280px;
   --app-header-height: 7.875rem;
   /* Existing board toolbar consumes this shell-owned offset. */
   --header-height: var(--app-header-height);
