@@ -28,10 +28,12 @@ minimumReleaseAgeExclude:
   - next-intl@4.16.0
   - typescript-eslint@8.74.0
 
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - '@prisma/client'
-  - '@prisma/engines'
-  - '@swc/core'
-  - esbuild
-  - prisma
+# pnpm 12 reads allowBuilds; onlyBuiltDependencies was ignored, so installs
+# failed with ERR_PNPM_IGNORED_BUILDS even though the list below existed.
+allowBuilds:
+  '@parcel/watcher': true
+  '@prisma/client': true
+  '@prisma/engines': true
+  '@swc/core': true
+  esbuild: true
+  prisma: true
