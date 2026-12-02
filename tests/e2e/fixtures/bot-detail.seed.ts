@@ -1,7 +1,7 @@
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { tsImport } from 'tsx/esm/api';
 import type { Prisma, PrismaClient } from '../../../src/generated/prisma/client';
 import {
   clearPostgresEnvironment,
@@ -24,19 +24,17 @@ const SLUGS = [
   't10-e2e-green',
 ] as const;
 
-let activeClient: PrismaClient | null = null;
-
 async function createClient(connectionString: string): Promise<PrismaClient> {
   validateConnectionString(connectionString);
-  const clientModule = await tsImport(pathToFileURL(path.resolve(
+  // 生成的 Prisma 客户端使用 import.meta，Playwright worker 的 CJS 转译无法加载，
+  // 因此只在 tsx 子进程里通过原生 ESM 动态导入。
+  const clientModule = await import(pathToFileURL(path.resolve(
     process.cwd(),
     'src/generated/prisma/client.ts',
   )).href) as typeof import('../../../src/generated/prisma/client');
-  const client = new clientModule.PrismaClient({
+  return new clientModule.PrismaClient({
     adapter: new PrismaPg({ connectionString }),
   });
-  activeClient = client;
-  return client;
 }
 
 async function removeFixtures(tx: Prisma.TransactionClient): Promise<void> {
@@ -268,25 +266,50 @@ async function seedFixtures(tx: Prisma.TransactionClient): Promise<void> {
   }
 }
 
-export async function seedBotDetailFixtures(): Promise<(() => Promise<void>) | null> {
-  const connectionString = resolveE2EDatabaseUrl(process.env.DATABASE_URL);
-  if (!connectionString) return null;
+function runFixtureCommand(command: 'seed' | 'cleanup'): void {
+  const result = spawnSync(process.execPath, ['--import', 'tsx', __filename, command], {
+    encoding: 'utf8',
+    env: process.env,
+    stdio: 'pipe',
+  });
+  if (result.status !== 0) {
+    const detail = result.stderr?.trim() || result.error?.message || 'unknown error';
+    throw new Error(`T-10 E2E fixture ${command} failed: ${detail}`);
+  }
+}
 
+async function runAsCli(command: 'seed' | 'cleanup'): Promise<void> {
+  const connectionString = resolveE2EDatabaseUrl(process.env.DATABASE_URL);
+  if (!connectionString) {
+    throw new Error('T-10 E2E fixture requires a valid loopback test DATABASE_URL.');
+  }
   clearPostgresEnvironment(process.env);
   const client = await createClient(connectionString);
   try {
-    await client.$transaction(async (tx) => {
-      await removeFixtures(tx);
-      await seedFixtures(tx);
-    });
+    if (command === 'seed') {
+      await client.$transaction(async (tx) => {
+        await removeFixtures(tx);
+        await seedFixtures(tx);
+      });
+    } else {
+      await client.$transaction(removeFixtures);
+    }
+  } finally {
+    await client.$disconnect().catch(() => undefined);
+  }
+}
+
+export async function seedBotDetailFixtures(): Promise<(() => Promise<void>) | null> {
+  if (!resolveE2EDatabaseUrl(process.env.DATABASE_URL)) return null;
+
+  clearPostgresEnvironment(process.env);
+  try {
+    runFixtureCommand('seed');
   } catch (error) {
     try {
-      await client.$transaction(removeFixtures);
+      runFixtureCommand('cleanup');
     } catch {
       // Best-effort cleanup must not hide the original setup failure.
-    } finally {
-      if (activeClient === client) activeClient = null;
-      await client.$disconnect().catch(() => undefined);
     }
     throw error;
   }
@@ -295,17 +318,14 @@ export async function seedBotDetailFixtures(): Promise<(() => Promise<void>) | n
   return async () => {
     if (cleaned) return;
     cleaned = true;
-    try {
-      await client.$transaction(removeFixtures);
-    } finally {
-      if (activeClient === client) activeClient = null;
-      await client.$disconnect();
-    }
+    runFixtureCommand('cleanup');
   };
 }
 
-export async function disconnectBotDetailFixtures(): Promise<void> {
-  const client = activeClient;
-  activeClient = null;
-  await client?.$disconnect();
+const cliCommand = process.argv[2];
+if (cliCommand === 'seed' || cliCommand === 'cleanup') {
+  runAsCli(cliCommand).catch((error: unknown) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
 }
