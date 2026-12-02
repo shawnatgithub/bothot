@@ -233,27 +233,25 @@ export async function HomeDashboard({
             <p className="max-w-md text-sm leading-6 text-app-muted">{t('boardsDescription')}</p>
           </div>
           <ol data-section="boards" className="mt-6 grid border-y border-app-border md:grid-cols-3">
-            {BOARDS.map((board, index) => {
-              const titleId = `home-board-${board.key}-title`;
-              const descriptionId = `home-board-${board.key}-description`;
-              return (
-                <li key={board.key} className="h-full min-w-0 border-b border-app-border last:border-b-0 md:border-b-0 md:border-l md:first:border-l-0">
-                  <Link
-                    href={board.href}
-                    aria-labelledby={titleId}
-                    aria-describedby={descriptionId}
-                    className="group flex h-full min-h-32 min-w-0 items-start gap-4 px-4 py-5 transition-colors hover:bg-app-surface sm:px-5"
-                  >
-                    <span className="pt-1 font-mono text-[0.6875rem] text-app-muted">0{index + 1}</span>
-                    <span className="min-w-0 flex-1">
-                      <span id={titleId} className="block text-lg font-semibold text-app-ink">{t(board.titleKey)}</span>
-                      <span id={descriptionId} className="mt-2 block text-sm leading-6 text-app-muted">{t(board.descriptionKey)}</span>
-                    </span>
-                    <span className="mt-1 text-app-muted transition-transform group-hover:translate-x-0.5"><ArrowIcon /></span>
-                  </Link>
-                </li>
-              );
-            })}
+            {BOARDS.map((board, index) => (
+              <li key={board.key} className="h-full min-w-0 border-b border-app-border last:border-b-0 md:border-b-0 md:border-l md:first:border-l-0">
+                <Link
+                  href={board.href}
+                  className="group flex h-full min-h-32 min-w-0 items-start gap-4 px-4 py-5 transition-colors hover:bg-app-surface sm:px-5"
+                >
+                  {/* flex 容器里的空白文本节点不渲染，但让可见文本与可访问名的分词一致。 */}
+                  {' '}
+                  <span className="pt-1 font-mono text-[0.6875rem] text-app-muted">0{index + 1}</span>
+                  {' '}
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-lg font-semibold text-app-ink">{t(board.titleKey)}</span>
+                    {' '}
+                    <span className="mt-2 block text-sm leading-6 text-app-muted">{t(board.descriptionKey)}</span>
+                  </span>
+                  <span className="mt-1 text-app-muted transition-transform group-hover:translate-x-0.5"><ArrowIcon /></span>
+                </Link>
+              </li>
+            ))}
           </ol>
         </div>
       </section>

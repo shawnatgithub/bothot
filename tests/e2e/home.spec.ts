@@ -104,7 +104,8 @@ test('renders the English discovery dashboard with canonical metadata and real r
     ['New', '/en/new'],
     ['Trending', '/en/trending'],
   ] as const) {
-    await expect(boards.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+    // 整卡链接的可访问名含序号与副标题（SC 2.5.3），因此按子串匹配标题。
+    await expect(boards.getByRole('link', { name })).toHaveAttribute('href', href);
   }
 
   await expect(
@@ -173,7 +174,8 @@ test('renders the Chinese dashboard with localized metadata, CTAs, and honest ne
     ['新上榜', '/zh/new'],
     ['本周飙升', '/zh/trending'],
   ] as const) {
-    await expect(boards.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+    // 整卡链接的可访问名含序号与副标题（SC 2.5.3），因此按子串匹配标题。
+    await expect(boards.getByRole('link', { name })).toHaveAttribute('href', href);
   }
 
   const news = main.getByRole('region', { name: '官方来源新闻' });

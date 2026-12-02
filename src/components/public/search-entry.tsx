@@ -45,13 +45,13 @@ export function SearchEntry({ variant = 'navbar' }: { variant?: 'navbar' | 'side
         type="button"
         onClick={() => setOpen(true)}
         aria-keyshortcuts="Meta+K Control+K"
-        aria-label={t('open')}
         aria-haspopup="dialog"
         aria-expanded={open}
         className={`${
           variant === 'navbar' ? 'w-11 justify-center px-0 sm:w-56 sm:justify-between sm:px-3 xl:w-64' : 'w-full'
         } flex min-h-11 shrink-0 items-center gap-3 rounded-app border border-app-border bg-app-surface text-sm text-app-muted transition-colors hover:border-app-accent hover:bg-app-surface-subtle`}
       >
+        <span className="sr-only">{t('open')}</span>
         <SearchIcon />
         <span className="hidden min-w-0 truncate sm:inline">{t('placeholder')}</span>
         <span className="hidden shrink-0 items-center gap-1 sm:flex">

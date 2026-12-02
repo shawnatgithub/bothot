@@ -178,7 +178,14 @@ export default async function MethodologyPage({
           <section id="scoring" className={sectionStyle}>
             <h2 className="text-2xl font-semibold tracking-tight">{copy.scoringTitle}</h2>
             <p className="mt-4 leading-8 text-neutral-700">{copy.scoringBody}</p>
-            <pre className="mt-6 overflow-x-auto rounded-xl bg-neutral-950 p-5 text-sm leading-7 text-neutral-100">{copy.scoreFormula}</pre>
+            <pre
+              role="region"
+              tabIndex={0}
+              aria-label={copy.scoringTitle}
+              className="mt-6 overflow-x-auto rounded-xl bg-neutral-950 p-5 text-sm leading-7 text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {copy.scoreFormula}
+            </pre>
             <h3 className="mt-8 text-lg font-semibold">{copy.weightsTitle}</h3>
             <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-neutral-700">
               <li>{copy.githubWeight}</li>
@@ -192,7 +199,14 @@ export default async function MethodologyPage({
 
           <section id="trending" className={sectionStyle}>
             <h2 className="text-2xl font-semibold tracking-tight">{copy.trendingTitle}</h2>
-            <pre className="mt-6 overflow-x-auto rounded-xl bg-neutral-950 p-5 text-sm leading-7 text-neutral-100">{copy.trendingFormula}</pre>
+            <pre
+              role="region"
+              tabIndex={0}
+              aria-label={copy.trendingTitle}
+              className="mt-6 overflow-x-auto rounded-xl bg-neutral-950 p-5 text-sm leading-7 text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {copy.trendingFormula}
+            </pre>
             <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">{copy.growthNote}</p>
             <div className="mt-6 space-y-4 leading-7 text-neutral-700">
               <p>{copy.trendingFormal}</p>

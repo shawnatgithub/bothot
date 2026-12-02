@@ -57,7 +57,7 @@ export default async function NewsPage({ params }: NewsPageProps) {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-app-accent">
+      <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">
         {t('eyebrow')}
       </p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-app-ink sm:text-4xl">
