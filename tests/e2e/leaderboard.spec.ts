@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { databaseSkipReason, hasE2EDatabase } from './database-availability';
 import { blockExternalRequests, boardDto, botItem, mockLeaderboard } from './fixtures/leaderboard';
 
 async function mockSession(page: Page, authenticated: boolean) {
@@ -62,6 +63,8 @@ test('uses a light computed background for the evidence hero', async ({ page }) 
 });
 
 test('keeps the active category count at WCAG AA contrast on its accent background', async ({ page }) => {
+  test.skip(!hasE2EDatabase, databaseSkipReason);
+
   await mockLeaderboard(page, () => ({ body: boardDto() }));
 
   await page.goto('/en/leaderboard?category=office');
@@ -94,6 +97,8 @@ test('keeps the active category count at WCAG AA contrast on its accent backgrou
 });
 
 test('keeps enabled connector counts at WCAG AA contrast', async ({ page }) => {
+  test.skip(!hasE2EDatabase, databaseSkipReason);
+
   await page.goto('/en/leaderboard?q=connector-contrast');
   const count = page.getByRole('checkbox', { name: /Slack/ }).locator('..').locator('span');
   await expect(count).toBeVisible();

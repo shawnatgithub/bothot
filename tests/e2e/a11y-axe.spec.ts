@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { databaseSkipReason, hasE2EDatabase } from './database-availability';
 import { blockExternalRequests, boardDto, botItem, mockLeaderboard } from './fixtures/leaderboard';
 
 // 任务包 4 的无障碍验收：关键公开页面不得有 critical/serious 级别的 WCAG 违规，
@@ -66,6 +67,8 @@ test('keeps the leaderboard layout shift below the 0.1 CLS budget', async ({
   page,
   baseURL,
 }) => {
+  test.skip(!hasE2EDatabase, databaseSkipReason);
+
   await page.addInitScript(() => {
     const scope = window as unknown as { __cls: number };
     scope.__cls = 0;

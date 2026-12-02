@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { databaseSkipReason, hasE2EDatabase } from './database-availability';
 import { blockExternalRequests, boardDto, botItem, mockLeaderboard } from './fixtures/leaderboard';
 import {
   mockInstallation,
@@ -13,6 +14,7 @@ test.beforeEach(async ({ context, page, baseURL }) => {
 });
 
 test('renders English mocked cards, categories, badges, and direct x.ai links', async ({ page, baseURL }) => {
+  test.skip(!hasE2EDatabase, databaseSkipReason);
   await mockLeaderboard(page, () => ({
     body: boardDto({
       items: [{
@@ -105,6 +107,7 @@ for (const search of ['?q=', '?q=%20', '?category=', '?safetyLevel=', '?page=1']
 }
 
 test('navigates search, category, risk, and unified page with bounded requests and noindex metadata', async ({ page, baseURL }) => {
+  test.skip(!hasE2EDatabase, databaseSkipReason);
   const requests: URL[] = [];
   await mockLeaderboard(page, (url) => {
     requests.push(url);

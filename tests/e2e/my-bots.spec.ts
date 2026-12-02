@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { MyBotsResponseDTO, MyBotsView } from '@/types/api-contract';
+import { databaseSkipReason, hasE2EDatabase } from './database-availability';
 import { blockExternalRequests } from './fixtures/leaderboard';
 import {
   mockMyBots,
@@ -495,7 +496,7 @@ test('renders distinct bilingual empty states and honest retryable list errors w
   await expect(page.getByText(/手动关注偏好/)).toBeVisible();
 });
 
-test('keeps MyBots noindex/nofollow, canonical-free, sitemap-free, and blocked by exact robots boundaries', async ({ page, request, baseURL }) => {
+test('keeps MyBots noindex/nofollow, canonical-free, and blocked by exact robots boundaries', async ({ page, request, baseURL }) => {
   await mockMyBotsSessionTransitions(page, null);
   for (const locale of ['en', 'zh']) {
     await page.goto(`/${locale}/my-bots`);
@@ -509,10 +510,15 @@ test('keeps MyBots noindex/nofollow, canonical-free, sitemap-free, and blocked b
   for (const rule of ['/en/my-bots$', '/en/my-bots/', '/zh/my-bots$', '/zh/my-bots/']) {
     expect(text).toContain(`Disallow: ${rule}`);
   }
+  expect(baseURL).toBe('http://127.0.0.1:3000');
+});
+
+test('keeps MyBots pages out of the generated sitemap', async ({ request }) => {
+  test.skip(!hasE2EDatabase, databaseSkipReason);
+
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBeTruthy();
   expect(await sitemap.text()).not.toContain('/my-bots');
-  expect(baseURL).toBe('http://127.0.0.1:3000');
 });
 
 test('uses a desktop grid and mobile single column with wrapping content, large targets, visible focus, and reduced-motion safety', async ({ page }) => {

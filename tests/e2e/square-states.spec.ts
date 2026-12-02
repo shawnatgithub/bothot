@@ -6,6 +6,7 @@ import { expect, test } from '@playwright/test';
 import en from '../../messages/en.json';
 import { LoginDialogProvider } from '@/components/public/login-dialog-provider';
 import { SquareControls } from '@/components/public/square/square-controls';
+import { databaseSkipReason, hasE2EDatabase } from './database-availability';
 import { blockExternalRequests, boardDto, botItem, mockLeaderboard } from './fixtures/leaderboard';
 import {
   mockInstallation,
@@ -132,6 +133,7 @@ test('accepts only the newest debounced search response', async ({ page }) => {
 });
 
 test('renders the partial-filter presentation while retaining public cards and usable search/risk controls', async ({ page }) => {
+  test.skip(!hasE2EDatabase, databaseSkipReason);
   await mockLeaderboard(page, () => ({ body: boardDto() }));
   await page.goto('/en/square?q=partial');
   await expect(page.locator('[data-bot-id="bot-1"]')).toBeVisible();
