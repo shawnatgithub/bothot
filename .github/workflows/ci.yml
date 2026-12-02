@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      DATABASE_URL: postgresql://postgres:test@127.0.0.1:1/bothot_ci
+      DATABASE_URL: postgresql://postgres:test@127.0.0.1:1/bothot_e2e
       NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
       AUTH_SECRET: ci-only-synthetic-auth-secret-0000000000000000
       TRACKING_HASH_SECRET: ci-only-synthetic-tracking-secret-0000000000
@@ -60,6 +60,10 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Production smoke
+        # CI has no PostgreSQL service; blanking the URL makes the suite's
+        # database-backed specs skip instead of failing on an unreachable host.
+        env:
+          DATABASE_URL: ''
         run: pnpm test:e2e:prod tests/e2e/ci-smoke.spec.ts
 
       - name: Upload Playwright report
