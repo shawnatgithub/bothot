@@ -107,4 +107,11 @@ describe('official feed XML safety', () => {
       expect(error).toMatchObject({ code: 'invalid_xml' });
     }
   });
+
+  it('accepts harmless DOCTYPE prologs used by real-world feeds', () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">
+${RSS_FEED.replace(/^<\?xml[^>]*\?>\s*/, '')}`;
+    expect(parseOfficialFeed(xml, openAI)).toHaveLength(1);
+  });
 });

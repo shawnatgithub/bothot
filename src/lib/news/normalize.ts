@@ -102,6 +102,31 @@ export function createNewsId(canonicalUrl: string): string {
   return `news_${createHash('sha256').update(normalized).digest('hex').slice(0, 32)}`;
 }
 
+function collapseForCompare(value: string): string {
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+/**
+ * 摘要去重（审核建议 P1）：Google News 等 RSS 的 <description> 去除
+ * HTML 后往往就是标题本身。判定规则：与标题完全一致，或摘要以标题
+ * 开头且长度接近（差值 ≤ 20 字符）。
+ */
+export function isDuplicateSummary(title: string, summary: string): boolean {
+  const normalizedTitle = collapseForCompare(title);
+  const normalizedSummary = collapseForCompare(summary);
+  if (!normalizedTitle || !normalizedSummary) return false;
+  if (normalizedTitle === normalizedSummary) return true;
+  return normalizedSummary.includes(normalizedTitle)
+    && normalizedSummary.length <= normalizedTitle.length + 20;
+}
+
+/** 噪声条目过滤（审核建议 P1）：测验、软文、推广类标题直接丢弃。 */
+const NOISE_TITLE_PATTERN = /\b(?:quiz|quizzes|sponsored|promoted|advertorial)\b/i;
+
+export function isNoiseNewsTitle(title: string): boolean {
+  return NOISE_TITLE_PATTERN.test(title);
+}
+
 function normalizedTitle(title: string): string {
   return cleanSourceText(title)
     .toLocaleLowerCase('en-US')

@@ -1,13 +1,4 @@
-import 'server-only';
-import {
-  OFFICIAL_FEEDS,
-  type NewsCollectionErrorCode,
-  type NewsCollectionResult,
-  type NewsSourceResult,
-  type OfficialFeedSource,
-  type OfficialNewsItem,
-} from './contracts';
-import { mergeNewsItems } from './normalize';
+import type { OfficialFeedSource, OfficialNewsItem } from './contracts';
 import { NewsCollectionError, parseOfficialFeed } from './parser';
 
 const DEFAULT_TIMEOUT_MS = 10_000;
@@ -20,16 +11,13 @@ const XML_CONTENT_TYPES = new Set([
 ]);
 
 function validateSource(source: OfficialFeedSource): void {
-  const allowed = OFFICIAL_FEEDS.some((candidate) => (
-    candidate.id === source.id && candidate.feedUrl === source.feedUrl
-  ));
-  if (!allowed) throw new NewsCollectionError('invalid_url');
   try {
     const url = new URL(source.feedUrl);
     if (url.protocol !== 'https:' || url.username || url.password || url.hash) {
       throw new NewsCollectionError('invalid_url');
     }
-  } catch {
+  } catch (error) {
+    if (error instanceof NewsCollectionError) throw error;
     throw new NewsCollectionError('invalid_url');
   }
 }
@@ -108,45 +96,4 @@ export async function fetchOfficialFeed(
   } finally {
     clearTimeout(timeout);
   }
-}
-
-function errorCode(error: unknown): NewsCollectionErrorCode {
-  return error instanceof NewsCollectionError ? error.code : 'network_error';
-}
-
-export async function collectOfficialNews(options: {
-  fetchImpl?: typeof fetch;
-  now?: () => Date;
-  timeoutMs?: number;
-  maxResponseBytes?: number;
-} = {}): Promise<NewsCollectionResult> {
-  const fetchImpl = options.fetchImpl ?? fetch;
-  const results = await Promise.all(OFFICIAL_FEEDS.map(async (source) => {
-    try {
-      const items = await fetchOfficialFeed(source, fetchImpl, {
-        timeoutMs: options.timeoutMs,
-        maxResponseBytes: options.maxResponseBytes,
-      });
-      return {
-        source: { sourceId: source.id, status: 'ok', itemCount: items.length } as NewsSourceResult,
-        items,
-      };
-    } catch (error) {
-      return {
-        source: {
-          sourceId: source.id,
-          status: 'error',
-          itemCount: 0,
-          error: errorCode(error),
-        } as NewsSourceResult,
-        items: [] as OfficialNewsItem[],
-      };
-    }
-  }));
-
-  return {
-    collectedAt: (options.now ?? (() => new Date()))().toISOString(),
-    items: mergeNewsItems([], results.flatMap((result) => result.items)),
-    sources: results.map((result) => result.source),
-  };
 }

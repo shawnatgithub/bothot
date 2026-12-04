@@ -1,70 +1,84 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import type { Locale } from '@/types/api-contract';
-import { getOfficialNews } from '@/lib/news';
-import type { OfficialNewsView } from '@/lib/news/contracts';
+import { publicMetadata } from '@/components/public/seo-url';
 import { capturePublicApiError } from '@/lib/public-api/http';
-import { getSiteUrl, publicMetadata } from '@/components/public/seo-url';
-import { NewsList } from '@/components/public/news/news-list';
+import {
+  getHotNews,
+  getNewsList,
+  getPublicNewsSources,
+} from '@/lib/news/queries';
+import type { NewsListItem, NewsListPage, PublicNewsSource } from '@/lib/news/queries';
+import type { NewsTopic } from '@/generated/prisma/enums';
+import type { NewsTopicFilter } from '@/components/public/news/topic-labels';
+import { NewsroomView } from '@/components/public/news/newsroom-view';
 
 export const revalidate = 300;
 
-const NEWSROOM_LIMIT = 24;
+const TOPICS: readonly NewsTopic[] = ['bot', 'agent', 'automation', 'general'];
 
-export interface NewsPageProps {
+type Props = {
   params: Promise<{ locale: string }>;
-}
+  searchParams: Promise<{ topic?: string | string[] }>;
+};
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
-
-export async function generateMetadata({ params }: NewsPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
-
-  const resolvedLocale = locale as Locale;
-  setRequestLocale(resolvedLocale);
-  const t = await getTranslations({ locale: resolvedLocale, namespace: 'news' });
-  const og = await getTranslations({ locale: resolvedLocale, namespace: 'og' });
-
-  return {
-    metadataBase: getSiteUrl(),
-    ...publicMetadata(resolvedLocale, '/news', t('metaTitle'), t('metaDescription'), og('defaultAlt')),
-  };
+  const t = await getTranslations({ locale, namespace: 'news' });
+  const og = await getTranslations({ locale, namespace: 'og' });
+  return publicMetadata(locale, '/news', `${t('title')} | BotHot`, t('description'), og('defaultAlt'));
 }
 
-async function loadNews(): Promise<OfficialNewsView> {
-  try {
-    return await getOfficialNews({ limit: NEWSROOM_LIMIT });
-  } catch {
-    capturePublicApiError('newsroom');
-    return { status: 'unavailable', items: [], refreshedAt: null, stale: false };
+function parseTopic(value: string | undefined): NewsTopicFilter {
+  if (value && (TOPICS as readonly string[]).includes(value)) {
+    return value as Exclude<NewsTopicFilter, 'all'>;
   }
+  return 'all';
 }
 
-export default async function NewsPage({ params }: NewsPageProps) {
+export default async function NewsPage({ params, searchParams }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
 
-  const resolvedLocale = locale as Locale;
-  setRequestLocale(resolvedLocale);
-  const t = await getTranslations({ locale: resolvedLocale, namespace: 'news' });
-  const view = await loadNews();
+  const { topic: topicParam } = await searchParams;
+  const topic = parseTopic(Array.isArray(topicParam) ? topicParam[0] : topicParam);
+
+  // 优雅降级（审核建议 P0）：数据库故障时渲染降级面板 + Retry，
+  // 而不是让整页抛 500。
+  let unavailable = false;
+  let list: NewsListPage = { items: [], nextCursor: null };
+  let hot: NewsListItem[] = [];
+  let sources: PublicNewsSource[] = [];
+
+  try {
+    list = await getNewsList({ topic: topic === 'all' ? null : topic, limit: 20 });
+  } catch {
+    unavailable = true;
+    capturePublicApiError('news-page-list');
+  }
+  try {
+    hot = await getHotNews({ limit: 10 });
+  } catch {
+    capturePublicApiError('news-page-hot');
+  }
+  try {
+    sources = await getPublicNewsSources();
+  } catch {
+    capturePublicApiError('news-page-sources');
+  }
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">
-        {t('eyebrow')}
-      </p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-app-ink sm:text-4xl">
-        {t('title')}
-      </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-ink-secondary">{t('lede')}</p>
-      <NewsList locale={resolvedLocale} view={view} />
-    </div>
+    <NewsroomView
+      locale={locale}
+      topic={topic}
+      list={list}
+      hot={hot}
+      sources={sources}
+      unavailable={unavailable}
+    />
   );
 }

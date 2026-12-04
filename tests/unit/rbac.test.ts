@@ -73,6 +73,7 @@ describe('role permission matrix', () => {
     ['bot.archive', ['ops', 'admin']],
     ['report.export', ['ops', 'admin']],
     ['badge.generate', ['ops', 'admin']],
+    ['news.manage', ['ops', 'admin']],
     ['review.workspace', ['reviewer', 'admin']],
     ['rule.maintain', ['reviewer', 'admin']],
     ['raw.view', ['reviewer', 'admin']],
