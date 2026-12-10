@@ -69,7 +69,7 @@ function Thumb({ item, className }: { item: NewsListItem; className: string }) {
           className="size-full object-cover"
         />
       ) : (
-        <div className="flex size-full items-center justify-center font-mono text-xs text-app-muted/60">
+        <div className="flex size-full items-center justify-center font-mono text-xs text-app-muted">
           BotHot
         </div>
       )}
@@ -157,7 +157,7 @@ export function NewsHotItem({ item, rank, date }: { item: NewsListItem; rank: nu
       <span
         aria-hidden="true"
         className={`w-6 shrink-0 text-right font-mono text-sm font-bold ${
-          rank <= 3 ? 'text-brand-700' : 'text-app-muted/70'
+          rank <= 3 ? 'text-brand-700' : 'text-app-muted'
         }`}
       >
         {rank}
@@ -165,7 +165,7 @@ export function NewsHotItem({ item, rank, date }: { item: NewsListItem; rank: nu
       <span lang={item.language} className="min-w-0 flex-1 break-words text-sm font-medium leading-6 text-app-ink group-hover:text-brand-700">
         {item.title}
       </span>
-      <time dateTime={item.publishedAt} className="shrink-0 font-mono text-[0.625rem] text-app-muted/80">
+      <time dateTime={item.publishedAt} className="shrink-0 font-mono text-[0.625rem] text-app-muted">
         {date}
       </time>
     </a>
